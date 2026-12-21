@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page structure (wireframe): Muhamad Rival Maulana profile</title>
+<style>
+  /* Wireframe only: neutral greys, system font. Aurora band areas are marked, not drawn. */
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#e4e5e7; color:#1d1d1d; }
+  a { color:inherit; cursor:pointer; } a:focus-visible { outline:3px solid #1d1d1d; outline-offset:3px; }
+  .doc { max-width:1180px; margin:0 auto; padding:28px 20px 16px; }
+  .doc h1 { margin:0 0 6px; font-size:24px; } .doc p { margin:0; max-width:72ch; line-height:1.5; }
+  .frame { max-width:1180px; margin:0 auto 40px; background:#fff; border:1px solid #b5b7bb; overflow:hidden; }
+  .ph { background:#d9dadd; border:1.5px dashed #8d9096; display:flex; align-items:center; justify-content:center; text-align:center; color:#45484d; font-size:14px; padding:12px; }
+  .note { font-size:13px; font-style:italic; color:#5b4a99; margin:8px 0 0; }
+  .navbar { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px clamp(16px,4vw,48px); flex-wrap:wrap; font-size:15px; }
+  .navbar nav { display:flex; gap:18px; flex-wrap:wrap; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:2px solid #1d1d1d; text-decoration:none; font-weight:600; font-size:15px; }
+  .btn.fill { background:#1d1d1d; color:#fff; }
+  .pad { padding:clamp(32px,5vw,64px) clamp(16px,4vw,48px); }
+  .sec-h { font-size:15px; font-weight:700; margin:0 0 20px; color:#45484d; }
+  .muted { color:#55585e; }
+  ul.plain { margin:8px 0 0; padding-left:1.1em; line-height:1.6; }
+  .aurora { background:#cfd1d5; position:relative; }
+  .aurora-tag { display:inline-block; font-size:13px; font-style:italic; color:#5b4a99; margin-bottom:16px; }
+  section + section { border-top:3px solid #1d1d1d; }
+
+  /* 1 hero (kept from L3) */
+  .hero-in { max-width:60rem; }
+  .statement { margin:0; font-size:clamp(2rem,4.8vw,3.9rem); line-height:1.05; font-weight:800; letter-spacing:-0.02em; }
+  .who { margin:24px 0 22px; font-size:1.1rem; line-height:1.5; }
+
+  /* 2 about */
+  .about-lead { max-width:42rem; font-size:1.2rem; line-height:1.55; margin:0 0 36px; }
+  .tracks { display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,4vw,56px); }
+  .track h3 { margin:0 0 8px; font-size:clamp(1.5rem,3vw,2.1rem); font-weight:800; }
+  .track p { margin:0; line-height:1.6; }
+  .track .see { margin-top:12px; }
+
+  /* 3 story (kept from L3) */
+  .tl { display:grid; grid-template-columns:9rem 28px minmax(0,1fr); gap:0 20px; }
+  .tl .date { text-align:right; font-weight:700; padding-top:2px; font-variant-numeric:tabular-nums; }
+  .tl .rail { position:relative; }
+  .tl .rail::before { content:""; position:absolute; left:13px; top:0; bottom:0; width:2px; background:#1d1d1d; }
+  .tl .rail::after { content:""; position:absolute; left:6px; top:4px; width:16px; height:16px; border-radius:50%; background:#fff; border:3px solid #1d1d1d; }
+  .tl.major .rail::after { background:#1d1d1d; }
+  .tl .body { padding-bottom:36px; }
+  .tl h4 { margin:0; font-size:1.35rem; }
+  .tl.major h4 { font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:900; }
+  .tl p { margin:6px 0 0; line-height:1.55; }
+
+  /* 4 work */
+  .lead-work { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(20px,4vw,48px); }
+  .lead-work .ph { aspect-ratio:16/10; }
+  .lead-work h3 { margin:0; font-size:clamp(2.2rem,5vw,3.8rem); font-weight:900; line-height:.95; }
+  .tag { font-weight:600; margin:8px 0 0; }
+  .lead-work p { line-height:1.6; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,4vw,48px); margin-top:48px; padding-top:28px; border-top:1px solid #b5b7bb; }
+  .pair h3 { margin:0; font-size:1.6rem; font-weight:800; }
+  .pair p { line-height:1.6; }
+
+  /* 5 skills */
+  .skills { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px 28px; }
+  .skills b { display:block; margin-bottom:4px; }
+
+  /* 6 credentials */
+  .creds { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(20px,4vw,56px); }
+  .creds h3 { margin:0 0 4px; font-size:1.2rem; }
+  .creds ul { list-style:none; padding:0; margin:0; }
+  .creds li { padding:12px 0; border-top:1px solid #b5b7bb; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 20px; }
+  .creds li span:last-child { color:#55585e; }
+
+  /* 7 contact */
+  .big { font-size:clamp(1.5rem,4.2vw,3.2rem); font-weight:900; letter-spacing:-0.02em; margin:0; overflow-wrap:anywhere; }
+
+  @media (max-width:760px){
+    .tracks, .lead-work, .pair, .creds { grid-template-columns:1fr; }
+    .skills { grid-template-columns:1fr 1fr; }
+    .creds li { grid-template-columns:1fr; }
+    .tl { grid-template-columns:28px minmax(0,1fr); gap:0 14px; }
+    .tl .date { grid-column:2; text-align:left; order:-1; padding:0 0 4px; }
+    .tl .rail { grid-row:1 / span 2; grid-column:1; }
+    .tl .body { grid-column:2; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>Page structure, revised (wireframe, draft for review)</h1>
+  <p>One page, seven sections, each answering the next question a reader has. Hero and Story are kept from L3. Grey bands mark where the aurora gradient will go. Purple italic lines are notes for you, not page content.</p>
+</div>
+
+<div class="frame">
+  <header class="navbar"><strong>Muhamad Rival Maulana</strong>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#story">Story</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="#top">EN / ID</a></nav>
+  </header>
+
+  <main>
+  <!-- 1 HERO: who is this? -->
+  <section class="aurora pad" id="top" aria-labelledby="hero-statement">
+    <span class="aurora-tag">Aurora gradient area (static, own palette)</span>
+    <div class="hero-in">
+      <p class="statement" id="hero-statement">I build web apps for a village in Pangandaran, and I make sure they stay secure.</p>
+      <p class="who">Muhamad Rival Maulana. Web developer, application and network security. Informatics Engineering student at Universitas Widyatama.</p>
+      <div class="btns"><a class="btn fill" href="#contact">Email me</a><a class="btn" href="#story">Read the story</a></div>
+    </div>
+  </section>
+
+  <!-- 2 ABOUT: what is he focused on? -->
+  <section class="pad" id="about">
+    <p class="sec-h">About</p>
+    <p class="about-lead">I study Informatics Engineering at Universitas Widyatama. Most of what I know comes from building for a real client: Desa Cibenda, a village in Pangandaran, where my capstone team is digitizing village services.</p>
+    <div class="tracks">
+      <div class="track"><h3>Web development</h3><p>I build full-stack web apps with React, Node.js and PostgreSQL, and ship them with CI and Docker.</p><p class="see muted">See: <a href="#work">SIGAP</a>, <a href="#work">Lobby Dashboard</a></p></div>
+      <div class="track"><h3>Security</h3><p>I secure what I build: authentication and access control, vulnerability assessment, and security standards a whole team can follow.</p><p class="see muted">See: <a href="#work">SIGAP</a>, <a href="#work">AWG Governance Standard</a></p></div>
+    </div>
+    <p class="note">Note: new bridge section. The reader learns the two tracks before any project name appears.</p>
+  </section>
+
+  <!-- 3 STORY: how did he get here? (kept from L3) -->
+  <section class="pad" id="story">
+    <p class="sec-h">How I got here</p>
+    <div class="tl"><div class="date">2023</div><div class="rail"></div><div class="body"><h4>Started Informatics Engineering</h4><p class="muted">Universitas Widyatama, Bandung</p></div></div>
+    <div class="tl major"><div class="date">9 Feb 2026</div><div class="rail"></div><div class="body"><h4>Capstone with Desa Cibenda begins</h4><p>Project Manager and DevOps Engineer for the whole program: SIGAP, SID and Cibenda Mart. Wrote the AWG Governance Standard.</p></div></div>
+    <div class="tl"><div class="date">Even sem. 25/26</div><div class="rail"></div><div class="body"><h4>DBS Foundation Coding Camp</h4><p class="muted">Full-Stack Web Developer (JavaScript), Dicoding</p></div></div>
+    <div class="tl major"><div class="date">1 Jul 2026</div><div class="rail"></div><div class="body"><h4>Security Engineer for SIGAP</h4><p>Secured the API, ran a vulnerability assessment, set up CI and deployment.</p><p><a href="#work">See SIGAP in Work</a></p><p class="note">Note: the only change from L3. The screenshot moved to Work so it does not appear twice.</p></div></div>
+    <div class="tl"><div class="date">2026</div><div class="rail"></div><div class="body"><h4>Lobby Dashboard</h4><p class="muted">Kiosk screen for the village office, in development</p></div></div>
+    <div class="tl"><div class="date">31 Jan 2027</div><div class="rail"></div><div class="body"><h4>Capstone ends</h4><p class="muted">Certificate signed by the Head of Desa Cibenda</p></div></div>
+  </section>
+
+  <!-- 4 WORK: where is the proof? -->
+  <section class="pad" id="work">
+    <p class="sec-h">Work</p>
+    <div class="lead-work">
+      <div class="ph">[SCREENSHOT] SIGAP, from the live demo (needs your OK)</div>
+      <div><h3>SIGAP</h3><p class="tag">Security Engineer, Jul to Dec 2026</p><p>A disaster preparedness platform that turns BMKG earthquake, tsunami and weather data into a simple status for residents of Desa Cibenda.</p><ul class="plain"><li>Secured the API: JWT and RBAC, session revocation, rate limiting, CORS allowlist, security headers</li><li>Ran a vulnerability assessment</li><li>Set up CI and the Docker deployment</li></ul><p class="muted">React, TypeScript, Express, Prisma, PostgreSQL, Docker</p><p><a href="#work">Repository</a> &nbsp; <a href="#work">Live demo</a></p></div>
+    </div>
+    <div class="pair">
+      <div><h3>Lobby Dashboard</h3><p class="tag">Developer, 2026, in development</p><p>A kiosk screen for the village office lobby that brings SIGAP, SID and Cibenda Mart data together, with a mobile view by QR code.</p><p class="muted">Internal repository</p></div>
+      <div><h3>AWG Governance Standard</h3><p class="tag">Author, 2026, internal</p><p>The shared quality, security and privacy standard for every system in the capstone, with a validator tool.</p><p class="muted">Internal document</p></div>
+    </div>
+    <p class="note">Note: SIGAP leads (largest, with screenshot); the other two sit side by side, smaller.</p>
+  </section>
+
+  <!-- 5 SKILLS -->
+  <section class="pad" id="skills">
+    <p class="sec-h">Skills</p>
+    <div class="skills">
+      <div><b>Languages</b>C, JavaScript, TypeScript</div><div><b>Frontend</b>HTML, React, Tailwind CSS, Chart.js</div><div><b>Backend</b>Node.js, Express, Prisma, Firebase</div><div><b>Databases</b>PostgreSQL, MySQL, MongoDB</div>
+      <div><b>Mobile</b>Android</div><div><b>Security</b>OWASP Top 10, secure coding, vulnerability assessment, JWT and RBAC</div><div><b>Networking</b>Switching, routing, wireless</div><div><b>Tools &amp; DevOps</b>Linux, Bash, Git, GitHub Actions, Docker Compose, Caddy, Postman, Figma</div>
+    </div>
+  </section>
+
+  <!-- 6 CREDENTIALS -->
+  <section class="pad" id="credentials">
+    <div class="creds">
+      <div><p class="sec-h">Education</p><h3>Universitas Widyatama</h3><p class="muted" style="margin:0">Informatics Engineering, 2023 to 2027</p></div>
+      <div><p class="sec-h">Certifications</p><ul>
+        <li><span>Capstone Project, Universitas Widyatama × Desa Cibenda</span><span>Feb 2026 to Jan 2027</span></li>
+        <li><span>DBS Foundation Coding Camp: Full-Stack Web Developer (JavaScript), Dicoding</span><span>Even semester 2025/2026</span></li>
+        <li><span>CCNA: Switching, Routing, and Wireless Essentials, Cisco Networking Academy</span><span>[PERIOD]</span></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- 7 CONTACT -->
+  <section class="aurora pad" id="contact">
+    <span class="aurora-tag">Aurora gradient area, closing band</span>
+    <p class="sec-h" style="color:#1d1d1d">Contact</p>
+    <p class="big">muhammadrivalmau@gmail.com</p>
+    <p style="margin-top:14px"><a href="#contact">GitHub</a> &nbsp; <a href="#contact">LinkedIn</a> &nbsp; <a href="#contact">Instagram</a></p>
+  </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,148 +1,500 @@
-import { profile, skills, projects } from './data/profile.js'
+import { useEffect, useRef, useState } from 'react'
+import en from './content/en.js'
+import id from './content/id.js'
+import { person, projectLinks, stacks, skills } from './content/shared.js'
+import sigapShot from './assets/sigap.png'
 
+const content = { en, id }
 const year = new Date().getFullYear()
 
-const responseHeaders = [
-  ['Server', profile.name],
-  ['X-Role', profile.role],
-  ['X-Focus', profile.focus.join('; ')],
-  ['X-Currently-Building', projects[0]?.name ?? 'Something new'],
-  ['Content-Security-Policy', "default-src 'self'"],
-  ['Contact', profile.email],
-]
+// Language: ?lang=id in the URL wins, then the saved choice, then English.
+function initialLang() {
+  const fromUrl = new URLSearchParams(window.location.search).get('lang')
+  if (fromUrl === 'id' || fromUrl === 'en') return fromUrl
+  try {
+    return localStorage.getItem('lang') === 'id' ? 'id' : 'en'
+  } catch {
+    return 'en'
+  }
+}
 
-function ResponsePanel() {
+const display = '[font-stretch:112%] tracking-[-0.02em]'
+const container = 'mx-auto max-w-6xl px-5 sm:px-8'
+const sectionPad = 'py-16 sm:py-24 lg:py-12'
+const label = 'mb-6 text-[15px] font-bold'
+// Desktop: each section fills at least one screen with its content centered. Phones keep natural height.
+const screen = 'lg:flex lg:min-h-svh lg:flex-col lg:justify-center'
+
+const btnBase = 'inline-flex min-h-12 items-center rounded-full border-2 px-6 font-bold active:translate-y-px'
+const btn = {
+  primary: `${btnBase} border-second bg-loud text-second hover:bg-second hover:text-main`,
+  secondary: `${btnBase} border-second text-second hover:bg-second hover:text-main`,
+  primaryOnDark: `${btnBase} border-loud bg-loud text-second hover:border-main hover:bg-main`,
+}
+
+function LangSwitch({ lang, t, onSwitch, className = '' }) {
   return (
-    <figure
-      className="rounded-lg border border-ink/15 bg-white/70 p-5 font-mono text-[13px] leading-relaxed shadow-[0_1px_0_var(--color-line)] sm:p-6"
-      aria-label="Profile summary written as an HTTP response"
-    >
-      <p className="response-line text-pass font-semibold">HTTP/1.1 200 OK</p>
-      <dl className="mt-2 space-y-1">
-        {responseHeaders.map(([key, value], i) => (
-          <div
-            key={key}
-            className="response-line break-words"
-            style={{ animationDelay: `${120 + i * 90}ms` }}
+    <ul aria-label={t.langLabel} className={`-mx-2 flex items-center ${className}`}>
+      {['en', 'id'].map((code) => (
+        <li key={code}>
+          <a
+            href={code === 'id' ? '?lang=id' : '?lang=en'}
+            hrefLang={code}
+            lang={code}
+            aria-current={lang === code ? 'true' : undefined}
+            onClick={(e) => onSwitch(code, e)}
+            className={`inline-flex min-h-11 items-center px-2 font-bold uppercase hover:underline ${
+              lang === code ? 'text-link' : 'text-muted'
+            }`}
           >
-            <dt className="inline text-signal">{key}:</dt>{' '}
-            <dd className="inline">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </figure>
+            {code}
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }
 
-function Section({ id, title, children }) {
+function Header({ lang, t, onSwitch, headerRef }) {
+  const items = ['about', 'story', 'work', 'skills', 'contact']
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-14 sm:py-20">
-      <div className="grid gap-8 md:grid-cols-[14rem_1fr]">
-        <h2 id={`${id}-title`} className="font-display text-2xl font-semibold tracking-tight">
-          {title}
+    // Below md: a 2-row grid (name and language on top, nav underneath). From md up: one row.
+    <header
+      ref={headerRef}
+      className={`${container} grid grid-cols-[1fr_auto] items-center gap-x-3 py-3 md:flex md:flex-wrap md:gap-x-5 md:gap-y-1 md:py-4`}
+    >
+      <a
+        href="#top"
+        className={`${display} col-start-1 row-start-1 min-h-11 content-center text-base font-extrabold md:text-lg`}
+      >
+        {person.name}
+      </a>
+      <nav aria-label={t.nav.label} className="col-span-2 row-start-2 md:ml-auto">
+        <ul className="flex flex-wrap justify-between gap-x-2 text-[15px] sm:justify-start sm:gap-x-6 md:gap-x-5 md:text-base">
+          {items.map((key) => (
+            <li key={key}>
+              <a href={`#${key}`} className="inline-flex min-h-11 items-center hover:underline">
+                {t.nav[key]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <LangSwitch lang={lang} t={t} onSwitch={onSwitch} className="col-start-2 row-start-1" />
+    </header>
+  )
+}
+
+function Hero({ t }) {
+  return (
+    <section id="top" className="flex min-h-[calc(100svh-var(--header-h,5rem))] flex-col justify-center">
+      <div className={`${container} w-full py-12`}>
+        <h1 className={`${display} max-w-[15em] text-[clamp(2.25rem,5.6vw,4.5rem)] font-extrabold leading-[1.02]`}>
+          {t.hero.statement}
+        </h1>
+        <p className="mt-6 max-w-[40rem] text-xl font-semibold leading-snug">{t.hero.now}</p>
+        <p className="mt-4 max-w-[40rem] text-lg leading-relaxed text-muted">{t.hero.who}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={`mailto:${person.email}`} className={btn.primary}>
+            {t.hero.emailCta}
+          </a>
+          <a href="#story" className={btn.secondary}>
+            {t.hero.storyCta}
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function About({ t }) {
+  return (
+    <section id="about" aria-labelledby="about-title" className={`${container} ${sectionPad} ${screen}`}>
+      <h2 id="about-title" className={`${label} text-muted`}>
+        {t.about.title}
+      </h2>
+      <p className="max-w-[42rem] text-xl leading-relaxed">{t.about.lead}</p>
+      <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
+        {t.about.tracks.map((track) => (
+          <div key={track.title}>
+            <h3 className={`${display} text-[clamp(1.6rem,3vw,2.2rem)] font-extrabold`}>{track.title}</h3>
+            <p className="mt-3 max-w-[34rem] leading-relaxed">{track.text}</p>
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 text-muted">
+              {t.about.seeLabel}
+              {track.see.map((key, i) => (
+                <span key={key} className="inline-flex items-center">
+                  <a
+                    href={`#work-${key}`}
+                    className="text-link inline-flex min-h-11 items-center font-bold text-second"
+                  >
+                    {t.work.projects[key].name}
+                  </a>
+                  {i < track.see.length - 1 && ','}
+                </span>
+              ))}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Story({ t }) {
+  return (
+    <section id="story" aria-labelledby="story-title" className={`bg-second text-main ${screen}`}>
+      <div className={`${container} ${sectionPad} w-full`}>
+        <h2 id="story-title" className={`${label} text-muted-dark`}>
+          {t.story.title}
         </h2>
-        <div>{children}</div>
+        <ol className="lg:hidden">
+          {t.story.items.map((item) => (
+            <li
+              key={item.title}
+              className={`grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 sm:grid-cols-[9rem_28px_minmax(0,1fr)] sm:gap-x-5 ${
+                item.major ? 'tl-major' : ''
+              }`}
+            >
+              <p className="col-start-2 pb-1 font-bold tabular-nums sm:col-start-1 sm:row-start-1 sm:pt-0.5 sm:text-right">
+                {item.date}
+              </p>
+              <div aria-hidden="true" className="tl-rail relative col-start-1 row-span-2 row-start-1 sm:col-start-2" />
+              <div className="col-start-2 pb-10 sm:col-start-3 sm:row-start-1">
+                <h3
+                  className={
+                    item.major
+                      ? `${display} text-[clamp(1.6rem,3.4vw,2.5rem)] font-black leading-tight`
+                      : 'text-xl font-bold'
+                  }
+                >
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 max-w-[42rem] leading-relaxed text-muted-dark">{item.text}</p>
+                {item.link && (
+                  <p className="mt-1">
+                    <a
+                      href={`#work-${item.link.project}`}
+                      className="text-link inline-flex min-h-11 items-center font-bold"
+                    >
+                      {item.link.label}
+                    </a>
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <Serpentine items={t.story.items} />
+      </div>
+    </section>
+  )
+}
+
+// Desktop timeline: rows of three that snake left to right, turn down, run right to left,
+// and end with a tail pointing down. Dates sit on a dashed line; major entries use the loud color.
+const PER_ROW = 4
+const ROW_GAP = 40
+function Serpentine({ items }) {
+  const rows = []
+  for (let i = 0; i < items.length; i += PER_ROW) rows.push(items.slice(i, i + PER_ROW))
+  const line = 'absolute border-dashed border-muted-dark'
+  return (
+    <div className="hidden lg:block">
+      {rows.map((row, r) => {
+        const rtl = r % 2 === 1
+        const last = r === rows.length - 1
+        const end = rtl ? 'left' : 'right'
+        return (
+          <div key={r} className="relative" style={{ marginBottom: last ? 40 : ROW_GAP }}>
+            <div
+              aria-hidden="true"
+              className={`${line} top-5 border-t-2`}
+              style={{ left: r === 0 ? 0 : 40, right: 40 }}
+            />
+            {last ? (
+              <div
+                aria-hidden="true"
+                className={`${line} top-5 h-14 w-10 border-t-2 ${rtl ? 'border-l-2 rounded-tl-[28px]' : 'border-r-2 rounded-tr-[28px]'}`}
+                style={{ [end]: 0 }}
+              >
+                <svg
+                  viewBox="0 0 16 10"
+                  className="absolute -bottom-2.5 h-2.5 w-4 fill-muted-dark"
+                  style={{ [end]: -9 }}
+                >
+                  <path d="M0 0h16L8 10z" />
+                </svg>
+              </div>
+            ) : (
+              <div
+                aria-hidden="true"
+                className={`${line} top-5 w-10 border-y-2 ${rtl ? 'border-l-2 rounded-l-[28px]' : 'border-r-2 rounded-r-[28px]'}`}
+                style={{ [end]: 0, bottom: -(ROW_GAP + 20) }}
+              />
+            )}
+            <ol start={r * PER_ROW + 1} className={`relative flex px-10 ${rtl ? 'flex-row-reverse' : ''}`}>
+              {row.map((item) => (
+                <li key={item.title} className="w-1/4 pr-6">
+                  <p
+                    className={`inline-flex h-10 items-center rounded-full border-2 px-4 font-bold tabular-nums ${
+                      item.major ? 'border-loud bg-loud text-second' : 'border-muted-dark bg-second text-main'
+                    }`}
+                  >
+                    {item.date}
+                  </p>
+                  <h3
+                    className={`mt-4 ${
+                      item.major ? `${display} text-[1.375rem] font-black leading-tight` : 'text-xl font-bold'
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 leading-relaxed text-muted-dark">{item.text}</p>
+                  {item.link && (
+                    <a
+                      href={`#work-${item.link.project}`}
+                      className="text-link inline-flex min-h-11 items-center font-bold"
+                    >
+                      {item.link.label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+function Points({ items }) {
+  return (
+    <ul className="mt-4 list-disc space-y-1.5 pl-5 leading-relaxed">
+      {items.map((p) => (
+        <li key={p}>{p}</li>
+      ))}
+    </ul>
+  )
+}
+
+function Stack({ items }) {
+  return items ? <p className="mt-4 text-muted">{items.join(', ')}</p> : null
+}
+
+function Work({ t }) {
+  const { sigap, lobby, awg } = t.work.projects
+  return (
+    <section id="work" aria-labelledby="work-title" className={container}>
+      <div className={`${sectionPad} ${screen}`}>
+        <h2 id="work-title" className={`${label} text-muted`}>
+          {t.work.title}
+        </h2>
+
+        <article id="work-sigap" className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+          <img
+            src={sigapShot}
+            alt={t.work.screenshotAlt}
+            width="1440"
+            height="900"
+            loading="lazy"
+            className="h-auto w-full border-2 border-second"
+          />
+          <div>
+            <h3 className={`${display} text-[clamp(2.4rem,5vw,3.8rem)] font-black leading-none`}>{sigap.name}</h3>
+            <p className="mt-2 font-bold">{sigap.role}</p>
+            <p className="mt-4 leading-relaxed">{sigap.description}</p>
+            <Points items={sigap.points} />
+            <Stack items={stacks.sigap} />
+            <p className="mt-3 flex flex-wrap gap-x-6">
+              <a
+                href={projectLinks.sigap.repo}
+                className="text-link inline-flex min-h-11 items-center font-bold"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.work.repoLabel}
+              </a>
+              <a
+                href={projectLinks.sigap.demo}
+                className="text-link inline-flex min-h-11 items-center font-bold"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.work.demoLabel}
+              </a>
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div
+        className={`grid gap-12 border-t-2 border-second ${sectionPad} md:grid-cols-2 lg:min-h-svh lg:content-center`}
+      >
+        {[
+          ['lobby', lobby],
+          ['awg', awg],
+        ].map(([key, p]) => (
+          <article key={key} id={`work-${key}`}>
+            <h3 className={`${display} text-[clamp(1.6rem,3vw,2.2rem)] font-extrabold`}>{p.name}</h3>
+            <p className="mt-2 flex flex-wrap items-center gap-3 font-bold">
+              {p.role}
+              {p.status && <span className="border-2 border-second bg-loud px-2 py-0.5 text-sm">{p.status}</span>}
+            </p>
+            <p className="mt-4 leading-relaxed">{p.description}</p>
+            <Points items={p.points} />
+            <Stack items={stacks[key]} />
+            <p className="mt-3 text-muted">{p.note}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Skills({ t }) {
+  return (
+    <section id="skills" aria-labelledby="skills-title" className={`border-t-2 border-second ${screen}`}>
+      <div className={`${container} ${sectionPad} w-full`}>
+        <h2 id="skills-title" className={`${label} text-muted`}>
+          {t.skills.title}
+        </h2>
+        <dl className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+          {skills.map(({ key, items }) => (
+            <div key={key}>
+              <dt className="font-bold">{t.skills.areas[key]}</dt>
+              <dd className="mt-1 leading-relaxed">{items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}
+
+function Credentials({ t }) {
+  const c = t.credentials
+  return (
+    <section aria-labelledby="edu-title" className={`border-t-2 border-second ${screen}`}>
+      <div className={`${container} ${sectionPad} grid w-full gap-12 md:grid-cols-[1fr_2fr]`}>
+        <div>
+          <h2 id="edu-title" className={`${label} text-muted`}>
+            {c.educationTitle}
+          </h2>
+          <p className="text-xl font-bold">{c.school}</p>
+          <p className="mt-1 text-muted">{c.degree}</p>
+        </div>
+        <div>
+          <h2 className={`${label} text-muted`}>{c.certsTitle}</h2>
+          <ul>
+            {c.certs.map((cert) => (
+              <li
+                key={cert.name}
+                className="grid gap-x-6 gap-y-1 border-t border-muted py-4 sm:grid-cols-[minmax(0,1fr)_auto]"
+              >
+                <div>
+                  <p className="font-bold">{cert.name}</p>
+                  <p className="mt-0.5 text-muted">{cert.issuer}</p>
+                </div>
+                {cert.period && <p className="text-muted sm:text-right">{cert.period}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Contact({ t }) {
+  return (
+    <section id="contact" aria-labelledby="contact-title" className={`aurora-dark text-main ${screen}`}>
+      <div className={`${container} ${sectionPad} w-full`}>
+        <h2 id="contact-title" className={`${label} text-muted-dark`}>
+          {t.contact.title}
+        </h2>
+        <p className="max-w-[34rem] text-lg leading-relaxed">{t.contact.lead}</p>
+        <a
+          href={`mailto:${person.email}`}
+          className={`${display} text-link mt-4 inline-block text-[clamp(1.5rem,4.4vw,3.4rem)] font-black [overflow-wrap:anywhere]`}
+        >
+          {person.email}
+        </a>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={`mailto:${person.email}`} className={btn.primaryOnDark}>
+            {t.contact.emailCta}
+          </a>
+          <ul className="flex flex-wrap gap-x-6">
+            {person.links.map((l) => (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  className="text-link inline-flex min-h-11 items-center font-bold"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )
 }
 
 export default function App() {
+  const [lang, setLang] = useState(initialLang)
+  const t = content[lang]
+  const headerRef = useRef(null)
+
+  // The hero fills the first screen minus the header, whose height changes as the nav wraps.
+  useEffect(() => {
+    const el = headerRef.current
+    const ro = new ResizeObserver(() =>
+      document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`),
+    )
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.title = t.meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
+  }, [lang, t])
+
+  function switchLang(next, e) {
+    e.preventDefault()
+    setLang(next)
+    try {
+      localStorage.setItem('lang', next)
+    } catch {
+      // Storage can be blocked; the URL still carries the choice.
+    }
+    const url = new URL(window.location.href)
+    if (next === 'id') url.searchParams.set('lang', 'id')
+    else url.searchParams.delete('lang')
+    window.history.replaceState(null, '', url)
+  }
+
   return (
-    <div className="mx-auto max-w-6xl px-5 sm:px-8">
-      <header className="flex flex-wrap items-center justify-between gap-4 py-6">
-        <a href="#top" className="font-display text-lg font-semibold tracking-tight">
-          Rival Maulana
-        </a>
-        <nav aria-label="Main">
-          <ul className="flex gap-6 text-sm text-muted">
-            <li><a className="hover:text-ink" href="#skills">Skills</a></li>
-            <li><a className="hover:text-ink" href="#projects">Projects</a></li>
-            <li><a className="hover:text-ink" href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-      </header>
-
-      <main id="top">
-        <section className="grid items-center gap-10 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pb-24">
-          <div>
-            <h1 className="font-display text-[clamp(2.75rem,7vw,5.25rem)] font-bold leading-[0.95] tracking-[-0.035em]">
-              {profile.name}
-            </h1>
-            <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted">
-              {profile.summary}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={`mailto:${profile.email}`}
-                className="rounded-md bg-ink px-5 py-3 text-sm font-semibold text-paper hover:bg-signal"
-              >
-                Email me
-              </a>
-              <a
-                href="https://github.com/spectraVal"
-                className="rounded-md border border-ink/25 px-5 py-3 text-sm font-semibold hover:border-ink"
-              >
-                View GitHub
-              </a>
-            </div>
-          </div>
-          <ResponsePanel />
-        </section>
-
-        <Section id="skills" title="Skills">
-          <dl className="divide-y divide-line">
-            {skills.map(({ area, items }) => (
-              <div key={area} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[15rem_1fr] sm:gap-6">
-                <dt className="text-sm font-semibold text-muted">{area}</dt>
-                <dd className="text-[17px]">{items.join(', ')}</dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
-
-        <Section id="projects" title="Projects">
-          <ul className="space-y-8">
-            {projects.map((p) => (
-              <li key={p.name} className="max-w-[38rem]">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="font-display text-xl font-semibold">
-                    <a href={p.href} className="underline decoration-line decoration-2 underline-offset-4 hover:decoration-signal">
-                      {p.name}
-                    </a>
-                  </h3>
-                  {p.status && <span className="text-sm text-pass">{p.status}</span>}
-                </div>
-                <p className="mt-2 leading-relaxed text-muted">{p.description}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section id="contact" title="Contact">
-          <p className="max-w-[34rem] leading-relaxed text-muted">
-            The quickest way to reach me is by email.
-          </p>
-          <a
-            href={`mailto:${profile.email}`}
-            className="mt-4 inline-block break-all font-display text-[clamp(1.4rem,3.6vw,2.4rem)] font-semibold tracking-tight underline decoration-line decoration-2 underline-offset-[6px] hover:decoration-signal"
-          >
-            {profile.email}
-          </a>
-          <ul className="mt-8 flex flex-wrap gap-6 text-sm">
-            {profile.links.map((l) => (
-              <li key={l.label}>
-                <a href={l.href} className="text-muted hover:text-ink" rel="noopener noreferrer" target="_blank">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Section>
+    <div className="aurora-top">
+      <Header lang={lang} t={t} onSwitch={switchLang} headerRef={headerRef} />
+      <main>
+        <Hero t={t} />
+        <About t={t} />
+        <Story t={t} />
+        <Work t={t} />
+        <Skills t={t} />
+        <Credentials t={t} />
+        <Contact t={t} />
       </main>
-
-      <footer className="border-t border-line py-8 text-sm text-muted">
-        © {year} {profile.name}
+      <footer className="bg-second text-muted-dark">
+        <p className={`${container} border-t border-muted py-6 text-sm`}>
+          © {year} {person.name}
+        </p>
       </footer>
     </div>
   )

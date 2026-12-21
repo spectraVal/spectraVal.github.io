@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout options (wireframes): Muhamad Rival Maulana profile</title>
+<style>
+  /* Wireframe only: neutral greys, system font. Colors and UI style are decided later. */
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#e4e5e7; color:#1d1d1d; }
+  a { color:inherit; cursor:pointer; } a:focus-visible { outline:3px solid #1d1d1d; outline-offset:3px; }
+  .doc { max-width:1180px; margin:0 auto; padding:28px 20px 8px; }
+  .doc h1 { margin:0 0 6px; font-size:24px; } .doc p { margin:0; max-width:72ch; line-height:1.5; }
+  .opt-title { max-width:1180px; margin:36px auto 10px; padding:0 20px; }
+  .opt-title h2 { margin:0; font-size:20px; } .opt-title p { margin:4px 0 0; max-width:72ch; color:#3a3a3a; line-height:1.5; }
+  .frame { max-width:1180px; margin:0 auto 24px; background:#fff; border:1px solid #b5b7bb; overflow:hidden; }
+
+  /* shared wireframe pieces */
+  .ph { background:#d9dadd; border:1.5px dashed #8d9096; display:flex; align-items:center; justify-content:center; text-align:center; color:#45484d; font-size:14px; padding:12px; }
+  .note { font-size:13px; font-style:italic; color:#5b4a99; margin:8px 0 0; }
+  .navbar { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px clamp(16px,4vw,48px); flex-wrap:wrap; font-size:15px; }
+  .navbar nav { display:flex; gap:18px; flex-wrap:wrap; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:2px solid #1d1d1d; text-decoration:none; font-weight:600; font-size:15px; }
+  .btn.fill { background:#1d1d1d; color:#fff; }
+  .pad { padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px); }
+  .sec-h { font-size:15px; font-weight:700; margin:0 0 20px; color:#45484d; }
+  ul.plain { margin:8px 0 0; padding-left:1.1em; line-height:1.6; }
+  .muted { color:#55585e; }
+
+  /* ---------- L1 Poster ---------- */
+  .l1 .band { background:#c9cbcf; padding:clamp(40px,7vw,96px) clamp(16px,4vw,48px) clamp(32px,5vw,56px); }
+  .l1 .band h3 { margin:0; font-size:clamp(2.6rem,8.6vw,7.4rem); line-height:.9; letter-spacing:-0.03em; font-weight:900; }
+  .l1 .band .role { font-size:clamp(1.1rem,2vw,1.5rem); font-weight:600; margin:20px 0 0; }
+  .l1 .band-low { display:grid; grid-template-columns:minmax(0,36rem) auto; justify-content:space-between; align-items:end; gap:24px; margin-top:24px; }
+  .l1 .band-low p { margin:0; line-height:1.55; font-size:1.1rem; }
+  .l1 .chapter { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(20px,4vw,56px); border-top:3px solid #1d1d1d; padding:40px clamp(16px,4vw,48px); }
+  .l1 .chapter h4 { margin:0; font-size:clamp(2.2rem,5vw,4.2rem); line-height:.95; font-weight:900; letter-spacing:-0.02em; }
+  .l1 .chapter .tag { margin:10px 0 0; font-weight:600; }
+  .l1 .chapter.small h4 { font-size:clamp(1.8rem,3.6vw,2.8rem); }
+  .l1 .chapter p { margin:0; line-height:1.6; }
+  .l1 .shot { height:220px; margin-bottom:18px; }
+  .l1 .duo { display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,4vw,56px); border-top:3px solid #1d1d1d; }
+  .l1 .duo h4 { margin:0 0 4px; font-size:1.3rem; }
+  .l1 .skills { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px 28px; border-top:3px solid #1d1d1d; }
+  .l1 .skills b { display:block; margin-bottom:4px; }
+  .l1 .closing { background:#c9cbcf; }
+  .l1 .closing .big { font-size:clamp(1.6rem,4.4vw,3.4rem); font-weight:900; letter-spacing:-0.02em; margin:0; word-break:break-all; }
+  @media (max-width:760px){ .l1 .chapter, .l1 .duo, .l1 .band-low { grid-template-columns:1fr; } .l1 .skills { grid-template-columns:1fr 1fr; } }
+
+  /* ---------- L2 Showcase ---------- */
+  .l2 .hero { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(24px,4vw,56px); align-items:center; }
+  .l2 .hero h3 { margin:0; font-size:clamp(2.2rem,5.4vw,4.4rem); line-height:.95; font-weight:900; letter-spacing:-0.02em; }
+  .l2 .hero .lead { font-size:1.2rem; line-height:1.5; margin:18px 0 22px; }
+  .l2 .hero .ph { aspect-ratio:4/3; }
+  .l2 .show { padding-top:0; }
+  .l2 .show-big .ph { aspect-ratio:16/7; }
+  .l2 .show-big .cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(20px,4vw,48px); margin-top:22px; }
+  .l2 h4 { margin:0; font-size:clamp(1.8rem,3.6vw,2.8rem); font-weight:900; line-height:1; }
+  .l2 .tag { font-weight:600; margin:8px 0 0; }
+  .l2 .row { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:clamp(20px,4vw,48px); align-items:center; margin-top:56px; }
+  .l2 .row .ph { aspect-ratio:16/10; }
+  .l2 .row.rev { grid-template-columns:minmax(0,5fr) minmax(0,6fr); }
+  .l2 .row.rev .ph { order:2; }
+  .l2 .now { background:#eceef0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,3vw,40px); }
+  .l2 .now h5 { margin:0 0 6px; font-size:1.1rem; }
+  .l2 .now p { margin:0; line-height:1.55; }
+  .l2 .skill-lines { columns:2; column-gap:48px; } .l2 .skill-lines p { margin:0 0 10px; break-inside:avoid; line-height:1.5; }
+  .l2 .contact { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; border-top:3px solid #1d1d1d; }
+  .l2 .contact .big { font-size:clamp(1.4rem,3.2vw,2.4rem); font-weight:800; margin:0; word-break:break-all; }
+  @media (max-width:760px){ .l2 .hero, .l2 .show-big .cols, .l2 .row, .l2 .row.rev, .l2 .now { grid-template-columns:1fr; } .l2 .row.rev .ph { order:0; } .l2 .skill-lines { columns:1; } }
+
+  /* ---------- L3 Timeline story ---------- */
+  .l3 .hero { max-width:60rem; }
+  .l3 .hero .statement { margin:0; font-size:clamp(2rem,4.8vw,3.9rem); line-height:1.05; font-weight:800; letter-spacing:-0.02em; }
+  .l3 .hero .who { margin:24px 0 22px; font-size:1.1rem; line-height:1.5; }
+  .l3 .tl { display:grid; grid-template-columns:9rem 28px minmax(0,1fr); gap:0 20px; }
+  .l3 .tl .date { text-align:right; font-weight:700; padding-top:2px; font-variant-numeric:tabular-nums; }
+  .l3 .tl .rail { position:relative; }
+  .l3 .tl .rail::before { content:""; position:absolute; left:13px; top:0; bottom:0; width:2px; background:#1d1d1d; }
+  .l3 .tl .rail::after { content:""; position:absolute; left:6px; top:4px; width:16px; height:16px; border-radius:50%; background:#fff; border:3px solid #1d1d1d; }
+  .l3 .tl.major .rail::after { background:#1d1d1d; }
+  .l3 .tl .body { padding-bottom:36px; }
+  .l3 .tl h4 { margin:0; font-size:1.35rem; }
+  .l3 .tl.major h4 { font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:900; }
+  .l3 .tl p { margin:6px 0 0; line-height:1.55; }
+  .l3 .tl .ph { height:160px; margin-top:14px; max-width:36rem; }
+  .l3 .after { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(20px,4vw,56px); border-top:3px solid #1d1d1d; }
+  .l3 .after h4 { margin:0 0 6px; }
+  @media (max-width:760px){ .l3 .tl { grid-template-columns:28px minmax(0,1fr); gap:0 14px; } .l3 .tl .date { grid-column:2; text-align:left; order:-1; padding:0 0 4px; } .l3 .tl .rail { grid-row:1 / span 2; grid-column:1; } .l3 .tl .body { grid-column:2; } .l3 .after { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>Layout options (wireframes, draft for review)</h1>
+  <p>Grey boxes and system font on purpose: these compare page structure only. Colors, typeface and UI style (aurora gradient or neumorphism) come later. Purple italic lines are notes for you, not page content. Dashed boxes are placeholders; nothing in them is final.</p>
+</div>
+
+<!-- ===================== L1 ===================== -->
+<div class="opt-title"><h2>L1: Poster (option C, extended)</h2><p>Big brand band at the top and bottom. Each project is a "chapter" with a huge title. Projects get different weights: SIGAP biggest, AWG smallest.</p></div>
+<div class="frame l1">
+  <div class="navbar"><strong>Rival Maulana</strong><nav aria-label="L1"><a href="#l1-work">Work</a><a href="#l1-about">About</a><a href="#l1-contact">Contact</a><a href="#l1-work">EN / ID</a></nav></div>
+  <div class="band">
+    <h3>Muhamad<br>Rival Maulana</h3>
+    <p class="role">Web Developer, Application &amp; Network Security</p>
+    <div class="band-low">
+      <p>Informatics Engineering student at Universitas Widyatama. Project manager and DevOps engineer on the Desa Cibenda capstone, security engineer for SIGAP.</p>
+      <div class="btns"><a class="btn fill" href="#l1-contact">Email me</a><a class="btn" href="#l1-contact">GitHub</a></div>
+    </div>
+    <p class="note">Note: brand color band. This is where the UI style (aurora gradient, if chosen) would live.</p>
+  </div>
+  <div id="l1-work">
+    <div class="chapter">
+      <div><h4>SIGAP</h4><p class="tag">Security Engineer, Jul to Dec 2026</p><p class="note">Note: title stays in view while the right column scrolls (desktop).</p></div>
+      <div><div class="ph shot">[SCREENSHOT] SIGAP resident page, from the live demo</div><p>A disaster preparedness platform for Desa Cibenda built on BMKG data.</p><ul class="plain"><li>Secured the API: JWT and RBAC, session revocation, rate limiting, CORS allowlist, security headers</li><li>Ran a vulnerability assessment</li><li>Set up CI and the Docker deployment</li></ul><p class="muted" style="margin-top:10px">React, TypeScript, Express, Prisma, PostgreSQL, Docker</p><p style="margin-top:10px"><a href="#l1-work">Repository</a> &nbsp; <a href="#l1-work">Live demo</a></p></div>
+    </div>
+    <div class="chapter">
+      <div><h4>Lobby Dashboard</h4><p class="tag">Developer, 2026, in development</p></div>
+      <div><p>A kiosk screen for the village office lobby that pulls data from SIGAP, SID and Cibenda Mart into one place, plus a mobile view by QR code.</p><ul class="plain"><li>Lead developer of the dashboard and its aggregator</li><li>Typed data contracts and end-to-end tests</li></ul></div>
+    </div>
+    <div class="chapter small">
+      <div><h4>AWG Governance Standard</h4><p class="tag">Author, 2026, internal</p></div>
+      <div><p>The shared quality, security and privacy standard for every system in the capstone, with a validator tool.</p></div>
+    </div>
+  </div>
+  <div class="duo pad" id="l1-about">
+    <div><p class="sec-h">Experience</p><h4>Capstone Project, Universitas Widyatama × Desa Cibenda</h4><p class="muted">9 Feb 2026 to 31 Jan 2027</p><ul class="plain"><li>Project Manager and DevOps Engineer, whole program</li><li>Security Engineer, SIGAP, Jul to Dec 2026</li></ul></div>
+    <div><p class="sec-h">Education</p><h4>Universitas Widyatama</h4><p class="muted">Informatics Engineering, 2023 to 2027</p><p class="sec-h" style="margin-top:28px">Certifications</p><ul class="plain"><li>Capstone Project certificate</li><li>DBS Foundation Coding Camp, Full-Stack Web Developer</li><li>CCNA: Switching, Routing, and Wireless Essentials</li></ul></div>
+  </div>
+  <div class="skills pad">
+    <div><b>Languages</b>C, JavaScript, TypeScript</div><div><b>Frontend</b>HTML, React, Tailwind CSS, Chart.js</div><div><b>Backend</b>Node.js, Express, Prisma, Firebase</div><div><b>Databases</b>PostgreSQL, MySQL, MongoDB</div>
+    <div><b>Mobile</b>Android</div><div><b>Security</b>OWASP Top 10, secure coding, vulnerability assessment, JWT and RBAC</div><div><b>Networking</b>Switching, routing, wireless</div><div><b>Tools &amp; DevOps</b>Linux, Bash, Git, GitHub Actions, Docker Compose, Caddy, Postman, Figma</div>
+  </div>
+  <div class="closing pad" id="l1-contact"><p class="sec-h">Contact</p><p class="big">muhammadrivalmau@gmail.com</p><p style="margin-top:14px"><a href="#l1-contact">GitHub</a> &nbsp; <a href="#l1-contact">LinkedIn</a> &nbsp; <a href="#l1-contact">Instagram</a></p><p class="note">Note: same band as the hero, closing the page.</p></div>
+</div>
+
+<!-- ===================== L2 ===================== -->
+<div class="opt-title"><h2>L2: Showcase</h2><p>Work-first, like a product landing page. Real screenshots carry the page; projects alternate image left and right. Needs your permission to screenshot SIGAP (and Lobby Dashboard, if allowed).</p></div>
+<div class="frame l2">
+  <div class="navbar"><strong>Rival Maulana</strong><nav aria-label="L2"><a href="#l2-work">Work</a><a href="#l2-now">About</a><a href="#l2-contact">Contact</a><a href="#l2-work">EN / ID</a></nav></div>
+  <div class="hero pad">
+    <div><h3>Muhamad Rival Maulana</h3><p class="lead">I build web apps for real clients and keep them secure. Right now: a disaster preparedness platform for a village in Pangandaran.</p><div class="btns"><a class="btn fill" href="#l2-contact">Email me</a><a class="btn" href="#l2-work">See SIGAP</a></div></div>
+    <div class="ph">[SCREENSHOT] SIGAP on a laptop and phone, from the live demo<br><span class="note">Note: needs your OK to capture</span></div>
+  </div>
+  <div class="pad show" id="l2-work">
+    <div class="show-big"><div class="ph">[SCREENSHOT] SIGAP admin command center or evacuation map</div>
+      <div class="cols"><div><h4>SIGAP</h4><p class="tag">Security Engineer, Jul to Dec 2026</p><p class="muted" style="margin-top:10px">React, TypeScript, Express, Prisma, PostgreSQL, Docker</p></div><div><p style="margin:0;line-height:1.6">A disaster preparedness platform for Desa Cibenda built on BMKG data.</p><ul class="plain"><li>Secured the API: JWT and RBAC, session revocation, rate limiting, CORS allowlist, security headers</li><li>Ran a vulnerability assessment</li><li>Set up CI and the Docker deployment</li></ul><p style="margin-top:10px"><a href="#l2-work">Repository</a> &nbsp; <a href="#l2-work">Live demo</a></p></div></div>
+    </div>
+    <div class="row"><div class="ph">[SCREENSHOT] Lobby Dashboard TV view<br><span class="note">Note: private repo, needs your OK</span></div><div><h4>Lobby Dashboard</h4><p class="tag">Developer, 2026, in development</p><p style="line-height:1.6">A kiosk screen for the village office lobby that brings SIGAP, SID and Cibenda Mart data together.</p></div></div>
+    <div class="row rev"><div class="ph">[DIAGRAM] AWG's three control layers: baseline, modules, system</div><div><h4>AWG Governance Standard</h4><p class="tag">Author, 2026, internal</p><p style="line-height:1.6">The shared quality, security and privacy standard for every system in the capstone, with a validator tool.</p></div></div>
+  </div>
+  <div class="now pad" id="l2-now">
+    <div><h5>Experience</h5><p>Capstone Project, Universitas Widyatama × Desa Cibenda. Project Manager and DevOps Engineer, Feb 2026 to Jan 2027. Security Engineer for SIGAP, Jul to Dec 2026.</p></div>
+    <div><h5>Education</h5><p>Informatics Engineering, Universitas Widyatama, 2023 to 2027.</p></div>
+    <div><h5>Certifications</h5><p>Capstone Project certificate. DBS Foundation Coding Camp, Full-Stack Web Developer. CCNA: Switching, Routing, and Wireless Essentials.</p></div>
+  </div>
+  <div class="pad"><p class="sec-h">Skills</p><div class="skill-lines"><p><b>Languages</b> C, JavaScript, TypeScript</p><p><b>Frontend</b> HTML, React, Tailwind CSS, Chart.js</p><p><b>Backend</b> Node.js, Express, Prisma, Firebase</p><p><b>Databases</b> PostgreSQL, MySQL, MongoDB</p><p><b>Mobile</b> Android</p><p><b>Security</b> OWASP Top 10, secure coding, vulnerability assessment, JWT and RBAC</p><p><b>Networking</b> Switching, routing, wireless</p><p><b>Tools &amp; DevOps</b> Linux, Bash, Git, GitHub Actions, Docker Compose, Caddy, Postman, Figma</p></div></div>
+  <div class="contact pad" id="l2-contact"><p class="big">muhammadrivalmau@gmail.com</p><div class="btns"><a class="btn fill" href="#l2-contact">Email me</a><a class="btn" href="#l2-contact">LinkedIn</a></div></div>
+</div>
+
+<!-- ===================== L3 ===================== -->
+<div class="opt-title"><h2>L3: Timeline story</h2><p>The page tells one story along real dates. The hero is a statement, not a name. Projects hang off the point in time where they happened.</p></div>
+<div class="frame l3">
+  <div class="navbar"><strong>Muhamad Rival Maulana</strong><nav aria-label="L3"><a href="#l3-story">Story</a><a href="#l3-skills">Skills</a><a href="#l3-skills">Contact</a><a href="#l3-story">EN / ID</a></nav></div>
+  <div class="pad"><div class="hero"><p class="statement">I build web apps for a village in Pangandaran, and I make sure they stay secure.</p><p class="who">Muhamad Rival Maulana. Web developer, application and network security. Informatics Engineering student at Universitas Widyatama.</p><div class="btns"><a class="btn fill" href="#l3-skills">Email me</a><a class="btn" href="#l3-story">Read the story</a></div><p class="note">Note: statement wording is a draft; you would write or approve the final sentence.</p></div></div>
+  <div class="pad timeline" id="l3-story" style="padding-top:0">
+    <p class="sec-h">How I got here</p>
+    <div class="tl"><div class="date">2023</div><div class="rail"></div><div class="body"><h4>Started Informatics Engineering</h4><p class="muted">Universitas Widyatama, Bandung</p></div></div>
+    <div class="tl major"><div class="date">9 Feb 2026</div><div class="rail"></div><div class="body"><h4>Capstone with Desa Cibenda begins</h4><p>Project Manager and DevOps Engineer for the whole program: SIGAP, SID and Cibenda Mart. Wrote the AWG Governance Standard.</p></div></div>
+    <div class="tl"><div class="date">Even sem. 25/26</div><div class="rail"></div><div class="body"><h4>DBS Foundation Coding Camp</h4><p class="muted">Full-Stack Web Developer (JavaScript), Dicoding</p></div></div>
+    <div class="tl major"><div class="date">1 Jul 2026</div><div class="rail"></div><div class="body"><h4>Security Engineer for SIGAP</h4><p>Secured the API, ran a vulnerability assessment, set up CI and deployment.</p><div class="ph">[SCREENSHOT] SIGAP, from the live demo</div><p><a href="#l3-story">Repository</a> &nbsp; <a href="#l3-story">Live demo</a></p></div></div>
+    <div class="tl"><div class="date">2026</div><div class="rail"></div><div class="body"><h4>Lobby Dashboard</h4><p class="muted">Kiosk screen for the village office, in development</p></div></div>
+    <div class="tl"><div class="date">31 Jan 2027</div><div class="rail"></div><div class="body"><h4>Capstone ends</h4><p class="muted">Certificate signed by the Head of Desa Cibenda</p></div></div>
+    <p class="note">Note: CCNA SRWE is left off the timeline until its period is known; it still shows in Skills.</p>
+  </div>
+  <div class="after pad" id="l3-skills">
+    <div><h4>Skills</h4><p style="line-height:1.6;margin:0">Security: OWASP Top 10, secure coding, vulnerability assessment, JWT and RBAC. Backend: Node.js, Express, Prisma, Firebase. Frontend: HTML, React, Tailwind CSS, Chart.js. Plus languages, databases, mobile, networking, tools.</p></div>
+    <div><h4>Contact</h4><p style="margin:0 0 14px">muhammadrivalmau@gmail.com</p><div class="btns"><a class="btn fill" href="#l3-skills">Email me</a><a class="btn" href="#l3-skills">LinkedIn</a></div></div>
+  </div>
+</div>
+</body>
+</html>

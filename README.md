@@ -6,7 +6,11 @@ Built with React, Vite and Tailwind CSS. Deployed to GitHub Pages by `.github/wo
 
 ## Editing content
 
-All page content lives in `src/data/profile.js`. Edit it there; the components read from it.
+Page text lives in `src/content/en.js` (English, default) and `src/content/id.js` (Indonesian, shown at `?lang=id`). Keep both files in the same shape. Names, links and tech lists shared by both languages are in `src/content/shared.js`.
+
+To update what you are working on now, change `hero.now` in both language files.
+
+Design rules (palette, type, components) are in `DESIGN.md`.
 
 ## Local development
 
