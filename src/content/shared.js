@@ -14,13 +14,33 @@ export const person = {
 export const projectLinks = {
   sigap: {
     repo: 'https://github.com/Vextronode/sigap_app',
-    demo: 'https://sigap-app-iota.vercel.app',
+    demo: 'https://sigap-berdampak.widyatama.ac.id',
   },
+  raft: { repo: 'https://github.com/spectraVal/RaftCraft' },
+  movie: { repo: 'https://github.com/spectraVal/Movie-Catalogs' },
 }
 
 export const stacks = {
   sigap: ['React', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'Docker', 'PWA'],
   lobby: ['React', 'TypeScript', 'Vite', 'Hono', 'Zod', 'Playwright'],
+  virage: ['Laravel', 'Inertia', 'React', 'TypeScript', 'PostgreSQL'],
+  raft: ['JavaScript', 'React'],
+  queue: ['PHP'],
+  movie: ['React', 'Tailwind CSS'],
+}
+
+// Where each project shows. Home page Work: one featured, up to two selected (one row), two rows in "more".
+// The projects page lists every project by group. Keys match work.projects in en.js and id.js.
+// Lobby stays on the home page because About links to it (#work-lobby).
+export const workLayout = {
+  featured: 'sigap',
+  selected: ['virage', 'raft'],
+  more: ['lobby', 'queue'],
+  groups: [
+    { key: 'capstone', items: ['sigap', 'lobby'] },
+    { key: 'pkm', items: ['virage'] },
+    { key: 'personal', items: ['raft', 'queue', 'family', 'movie'] },
+  ],
 }
 
 // Keys match skills.areas in en.js and id.js.

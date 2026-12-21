@@ -1,6 +1,6 @@
 # Isi: Bahasa Indonesia (`/?lang=id`)
 
-Mengikuti struktur 7 bagian di `structure.md`. `[PLACEHOLDER]` menandai data yang belum ada; di situs disembunyikan sampai terisi. Nama teknologi, link dan tanggal sama dengan versi Inggris.
+Mengikuti struktur 7 bagian di `/DESIGN.md`. `[PLACEHOLDER]` menandai data yang belum ada; di situs disembunyikan sampai terisi. Nama teknologi, link dan tanggal sama dengan versi Inggris.
 
 ---
 

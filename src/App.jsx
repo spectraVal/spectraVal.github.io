@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import en from './content/en.js'
 import id from './content/id.js'
-import { person, projectLinks, stacks, skills } from './content/shared.js'
+import { person, projectLinks, stacks, skills, workLayout } from './content/shared.js'
 import sigapShot from './assets/sigap.png'
 
 const content = { en, id }
@@ -55,7 +55,7 @@ function LangSwitch({ lang, t, onSwitch, className = '' }) {
   )
 }
 
-function Header({ lang, t, onSwitch, headerRef, hidden, atTop, onReveal, onJump }) {
+function Header({ lang, t, onSwitch, headerRef, hidden, atTop, onReveal, onJump, base }) {
   const items = ['about', 'story', 'work', 'skills', 'contact']
   return (
     // Sticky: slides up out of view while scrolling down, back in on scroll up or when it takes keyboard focus.
@@ -72,7 +72,7 @@ function Header({ lang, t, onSwitch, headerRef, hidden, atTop, onReveal, onJump 
         className={`${container} grid grid-cols-[1fr_auto] items-center gap-x-3 py-3 md:flex md:flex-wrap md:gap-x-5 md:gap-y-1 md:py-4`}
       >
         <a
-          href="#top"
+          href={`${base}#top`}
           className={`${display} col-start-1 row-start-1 min-h-11 content-center text-base font-extrabold md:text-lg`}
         >
           {person.name}
@@ -81,7 +81,11 @@ function Header({ lang, t, onSwitch, headerRef, hidden, atTop, onReveal, onJump 
           <ul className="flex flex-wrap justify-between gap-x-2 text-[15px] sm:justify-start sm:gap-x-6 md:gap-x-5 md:text-base">
             {items.map((key) => (
               <li key={key}>
-                <a href={`#${key}`} onClick={onJump} className="inline-flex min-h-11 items-center hover:underline">
+                <a
+                  href={`${base}#${key}`}
+                  onClick={onJump}
+                  className="inline-flex min-h-11 items-center hover:underline"
+                >
                   {t.nav[key]}
                 </a>
               </li>
@@ -283,6 +287,7 @@ function Serpentine({ items }) {
 }
 
 function Points({ items }) {
+  if (!items?.length) return null
   return (
     <ul className="mt-4 list-disc space-y-1.5 pl-5 leading-relaxed">
       {items.map((p) => (
@@ -296,8 +301,8 @@ function Stack({ items }) {
   return items ? <p className="mt-4 text-muted">{items.join(', ')}</p> : null
 }
 
-function Work({ t }) {
-  const { sigap, lobby, awg } = t.work.projects
+function Work({ t, lang }) {
+  const { sigap } = t.work.projects
   return (
     <section id="work" aria-labelledby="work-title" className={container}>
       <div className={`${sectionPad} ${screen}`}>
@@ -342,27 +347,103 @@ function Work({ t }) {
         </article>
       </div>
 
-      <div
-        className={`grid gap-12 border-t-2 border-second ${sectionPad} md:grid-cols-2 lg:min-h-svh lg:content-center`}
-      >
-        {[
-          ['lobby', lobby],
-          ['awg', awg],
-        ].map(([key, p]) => (
-          <article key={key} id={`work-${key}`}>
-            <h3 className={`${display} text-[clamp(1.6rem,3vw,2.2rem)] font-extrabold`}>{p.name}</h3>
-            <p className="mt-2 flex flex-wrap items-center gap-3 font-bold">
-              {p.role}
-              {p.status && <span className="border-2 border-second bg-loud px-2 py-0.5 text-sm">{p.status}</span>}
-            </p>
-            <p className="mt-4 leading-relaxed">{p.description}</p>
-            <Points items={p.points} />
-            <Stack items={stacks[key]} />
-            <p className="mt-3 text-muted">{p.note}</p>
-          </article>
-        ))}
+      <div className={`border-t-2 border-second ${sectionPad} ${screen}`}>
+        <div className="grid gap-12 md:grid-cols-2">
+          {workLayout.selected.map((key) => (
+            <SelectedProject key={key} t={t} id={key} />
+          ))}
+        </div>
+        <h3 className={`${label} mt-14 text-muted`}>{t.work.moreTitle}</h3>
+        <div className="border-b border-muted">
+          {workLayout.more.map((key) => (
+            <ProjectRow key={key} t={t} id={key} />
+          ))}
+          <p className="border-t border-muted py-2">
+            <a
+              href={`/projects/${lang === 'id' ? '?lang=id' : ''}`}
+              className="text-link inline-flex min-h-11 items-center font-bold"
+            >
+              {t.work.seeAll}
+            </a>
+          </p>
+        </div>
       </div>
     </section>
+  )
+}
+
+function Status({ text }) {
+  return text ? <span className="border-2 border-second bg-loud px-2 py-0.5 text-sm">{text}</span> : null
+}
+
+// Repository and demo links when the project has public ones, otherwise the note (internal, private).
+function ProjectLinks({ t, id, note }) {
+  const links = projectLinks[id]
+  if (!links) return note ? <p className="mt-3 text-muted">{note}</p> : null
+  return (
+    <p className="mt-3 flex flex-wrap gap-x-6">
+      {[
+        [links.repo, t.work.repoLabel],
+        [links.demo, t.work.demoLabel],
+      ]
+        .filter(([href]) => href)
+        .map(([href, text]) => (
+          <a
+            key={href}
+            href={href}
+            className="text-link inline-flex min-h-11 items-center font-bold"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {text}
+          </a>
+        ))}
+    </p>
+  )
+}
+
+function SelectedProject({ t, id }) {
+  const p = t.work.projects[id]
+  return (
+    <article id={`work-${id}`}>
+      <h3 className={`${display} text-[clamp(1.6rem,3vw,2.2rem)] font-extrabold`}>{p.name}</h3>
+      <p className="mt-2 flex flex-wrap items-center gap-3 font-bold">
+        {p.role}
+        <Status text={p.status} />
+      </p>
+      <p className="mt-4 leading-relaxed">{p.description}</p>
+      <Points items={p.points} />
+      <Stack items={stacks[id]} />
+      <ProjectLinks t={t} id={id} note={p.note} />
+    </article>
+  )
+}
+
+// One line per project; the details open in place (native <details>, so keyboard and screen readers work as is).
+function ProjectRow({ t, id }) {
+  const p = t.work.projects[id]
+  return (
+    <details id={`work-${id}`} className="group border-t border-muted">
+      <summary className="group/row flex min-h-11 cursor-pointer list-none flex-wrap items-baseline gap-x-6 gap-y-1 py-4 md:grid md:grid-cols-[10rem_15rem_minmax(0,1fr)_auto] [&::-webkit-details-marker]:hidden">
+        <span className="min-w-36 font-bold tabular-nums">{p.period}</span>
+        <span className="font-extrabold group-hover/row:underline">{p.name}</span>
+        <span className="flex-[1_1_16rem] text-muted">{p.summary}</span>
+        <span aria-hidden="true" className="ml-auto font-bold whitespace-nowrap">
+          <span className="group-open:hidden">+ {t.work.openLabel}</span>
+          <span className="hidden group-open:inline">&minus; {t.work.closeLabel}</span>
+        </span>
+      </summary>
+      <div className="max-w-2xl pb-6">
+        <p className="flex flex-wrap items-center gap-3 font-bold">
+          {p.role}
+          <Status text={p.status} />
+        </p>
+        <p className="mt-3 leading-relaxed">{p.description}</p>
+        <Points items={p.points} />
+        <Stack items={stacks[id]} />
+        <ProjectLinks t={t} id={id} note={p.note} />
+      </div>
+    </details>
   )
 }
 
@@ -466,7 +547,8 @@ function Contact({ t }) {
   )
 }
 
-export default function App() {
+// Language, header behaviour, meta tags and footer, shared by the home page and the projects page.
+function Shell({ page, children }) {
   const [lang, setLang] = useState(initialLang)
   const t = content[lang]
   const headerRef = useRef(null)
@@ -527,9 +609,10 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = t.meta.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
-  }, [lang, t])
+    const meta = page === 'projects' ? t.projectsPage.meta : t.meta
+    document.title = meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description)
+  }, [lang, t, page])
 
   function switchLang(next, e) {
     e.preventDefault()
@@ -555,22 +638,59 @@ export default function App() {
         hidden={headerHidden}
         atTop={atTop}
         onReveal={() => setHeaderHidden(false)}
-        onJump={jumpFromNav}
+        onJump={page === 'home' ? jumpFromNav : undefined}
+        base={page === 'home' ? '' : '/'}
       />
-      <main>
-        <Hero t={t} />
-        <About t={t} />
-        <Story t={t} />
-        <Work t={t} />
-        <Skills t={t} />
-        <Credentials t={t} />
-        <Contact t={t} />
-      </main>
+      {children(t, lang)}
       <footer className="bg-second text-muted-dark">
         <p className={`${container} border-t border-muted py-6 text-sm`}>
           © {year} {person.name}
         </p>
       </footer>
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <Shell page="home">
+      {(t, lang) => (
+        <main>
+          <Hero t={t} />
+          <About t={t} />
+          <Story t={t} />
+          <Work t={t} lang={lang} />
+          <Skills t={t} />
+          <Credentials t={t} />
+          <Contact t={t} />
+        </main>
+      )}
+    </Shell>
+  )
+}
+
+export function ProjectsPage() {
+  return (
+    <Shell page="projects">
+      {(t) => (
+        <main className={`${container} py-16 sm:py-24`}>
+          <h1 className={`${display} text-[clamp(2.25rem,5vw,3.5rem)] leading-tight font-extrabold`}>
+            {t.projectsPage.title}
+          </h1>
+          {workLayout.groups.map((g) => (
+            <section key={g.key} aria-labelledby={`group-${g.key}`} className="mt-14">
+              <h2 id={`group-${g.key}`} className={`${label} text-muted`}>
+                {t.work.groups[g.key]}
+              </h2>
+              <div className="border-b border-muted">
+                {g.items.map((key) => (
+                  <ProjectRow key={key} t={t} id={key} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </main>
+      )}
+    </Shell>
   )
 }

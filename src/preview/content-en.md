@@ -1,6 +1,6 @@
 # Content: English (default, `/`)
 
-Follows the 7-section structure in `structure.md`. `[PLACEHOLDER]` marks data still missing; it is hidden on the site until filled.
+Follows the 7-section structure in `/DESIGN.md`. `[PLACEHOLDER]` marks data still missing; it is hidden on the site until filled.
 
 ---
 

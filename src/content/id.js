@@ -31,7 +31,7 @@ export default {
       {
         title: 'Keamanan',
         text: 'Saya mengamankan apa yang saya bangun: autentikasi dan kontrol akses, vulnerability assessment, dan standar keamanan yang bisa diikuti seluruh tim.',
-        see: ['sigap', 'awg'],
+        see: ['sigap'],
       },
     ],
   },
@@ -66,10 +66,21 @@ export default {
     title: 'Karya',
     repoLabel: 'Repository',
     demoLabel: 'Demo',
+    moreTitle: 'Proyek lainnya',
+    seeAll: 'Lihat semua proyek',
+    openLabel: 'Detail',
+    closeLabel: 'Tutup',
+    groups: {
+      capstone: 'Capstone, Universitas Widyatama × Desa Cibenda',
+      pkm: 'Pengabdian kepada masyarakat (PKM), mitra VirageAwie Indonesia',
+      personal: 'Proyek pribadi',
+    },
     screenshotAlt: 'Dashboard warga SIGAP yang menampilkan status desa aman dan peta gempa BMKG terbaru',
     projects: {
       sigap: {
         name: 'SIGAP',
+        period: 'Jul s.d. Des 2026',
+        summary: 'Platform kesiapsiagaan bencana untuk warga Desa Cibenda',
         role: 'Security Engineer, Jul sampai Des 2026',
         description:
           'Platform kesiapsiagaan bencana yang mengolah data resmi BMKG (gempa, potensi tsunami, cuaca) menjadi status yang mudah dipahami warga Desa Cibenda, dilengkapi peta evakuasi, kontak darurat, notifikasi web push, dan gateway untuk perangkat indikator IoT.',
@@ -83,6 +94,8 @@ export default {
       },
       lobby: {
         name: 'Lobby Dashboard',
+        period: 'Sep 2026',
+        summary: 'Layar kiosk kantor desa yang menyatukan SIGAP, SID dan Cibenda Mart',
         role: 'Developer, 2026',
         status: 'Masih pengembangan',
         description:
@@ -94,18 +107,58 @@ export default {
         ],
         note: 'Repository internal',
       },
-      awg: {
-        name: 'AWG Governance Standard',
-        role: 'Penyusun, 2026',
+      virage: {
+        name: 'VirageAwie',
+        period: 'Nov 2026, berjalan',
+        summary: 'Aplikasi web pencatatan kas dan persediaan untuk mitra VirageAwie Indonesia',
+        role: 'Project Manager dan QA/QC, Nov 2026',
+        status: 'Berjalan',
         description:
-          'Standar kualitas, keamanan dan privasi yang berlaku untuk semua sistem dalam program capstone, dengan alat validasi untuk memeriksa kepatuhan tiap sistem.',
-        points: [
-          'Menyusun standar beserta baseline keamanan, observability dan performa',
-          'Membangun alat validasi yang dipakai tim tiap sistem',
-        ],
-        note: 'Dokumen internal',
+          'Pengabdian kepada masyarakat (PKM): aplikasi web pencatatan kas dan persediaan untuk mitra VirageAwie Indonesia, dibangun tim IT bersama tim Akuntansi.',
+        note: 'Repository private',
+      },
+      raft: {
+        name: 'RaftCraft',
+        period: 'Sep s.d. Des 2025',
+        summary: 'Key-value store terdistribusi dengan protokol Raft',
+        role: 'Proyek pribadi, Sep s.d. Des 2025',
+        description: 'Key-value store terdistribusi yang tahan gangguan, dibangun di atas protokol konsensus Raft.',
+        points: ['Pemilihan leader otomatis dan replikasi log', 'Dashboard React real-time yang memvisualisasikan cluster'],
+      },
+      queue: {
+        name: 'QueueNova Health',
+        period: 'Feb s.d. Jun 2026',
+        summary: 'Sistem manajemen antrean',
+        role: 'Proyek pribadi, Feb s.d. Jun 2026',
+        description: 'Sistem manajemen antrean.',
+        note: 'Repository private',
+      },
+      family: {
+        name: 'Family Tracker',
+        period: 'Feb s.d. Jun 2025',
+        summary: 'Aplikasi seluler untuk berbagi lokasi dalam keluarga',
+        role: 'Proyek pribadi, Feb s.d. Jun 2025',
+        description: 'Aplikasi seluler untuk berbagi lokasi dalam keluarga, atas persetujuan tiap anggota.',
+        note: 'Repository private',
+      },
+      movie: {
+        name: 'Movie Catalogs',
+        // TODO: isi periode bila sudah diketahui.
+        period: null,
+        summary: 'Katalog film dengan TMDB API',
+        role: 'Proyek pribadi',
+        description: 'Katalog film yang menampilkan film populer secara real-time dari API The Movie Database (TMDB).',
+        points: ['Antarmuka responsif', 'Infinite scroll'],
       },
     },
+  },
+
+  projectsPage: {
+    meta: {
+      title: 'Semua proyek, Muhamad Rival Maulana',
+      description: 'Semua proyek Muhamad Rival Maulana: capstone, pengabdian kepada masyarakat, dan proyek pribadi.',
+    },
+    title: 'Semua proyek',
   },
 
   skills: {

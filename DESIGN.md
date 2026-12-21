@@ -1,6 +1,6 @@
 # DESIGN.md
 
-Design direction for spectraval.github.io. Approved by the owner on 21 Dec 2026. Content and structure live in `src/preview/` (`structure.md`, `content-en.md`, `content-id.md`).
+Design direction for spectraval.github.io. Approved by the owner on 21 Dec 2026. Page text lives in `src/content/`; early copy drafts are in `src/preview/` (`content-en.md`, `content-id.md`).
 
 Design read: a personal profile with a landing-page feel, for recruiters and tech leads in web development and security. Confident and readable, not rigid.
 
@@ -55,10 +55,11 @@ Rule from the last row: **on light backgrounds, loud is only a fill inside a dar
 - Single page, 7 sections in reading order: Hero, About, Story, Work, Skills, Credentials, Contact.
 - Left-aligned content, max width about 1180px, generous section padding.
 - Rhythm: light, light, **dark (Story)**, light, light, light, **dark aurora (Contact)**.
-- Header: sticky; slides up on scroll down, back on scroll up. Transparent at the very top; once scrolled, light background with a soft shadow (`0 2px 12px` of second at 14%) and no line. This is the only shadow on the site: it marks the one element that floats above the content. Options compared in `src/preview/navbar-options.html`.
-- Section edges: dark blocks have rounded corners, 40px (28px below `sm`), echoing the curved turns of the timeline. Story is rounded on all four corners; Contact only on top, because the dark footer follows it. No gradient fades between light and dark (the middle band turns muddy grey). Options compared in `src/preview/section-edges.html`.
-- Screen rhythm: the hero (with the header) is exactly one screen on every device. From the `lg` breakpoint up, every other section is at least one screen tall with its content centered; Work is split into two screens (SIGAP; then Lobby Dashboard and AWG). Phones and tablets keep natural section heights. No scroll snapping.
-- Work: SIGAP leads (screenshot plus text, two columns); Lobby Dashboard and AWG sit side by side, smaller.
+- Header: sticky; slides up on scroll down, back on scroll up. Transparent at the very top; once scrolled, light background with a soft shadow (`0 2px 12px` of second at 14%) and no line. This is the only shadow on the site: it marks the one element that floats above the content.
+- Section edges: dark blocks have rounded corners, 40px (28px below `sm`), echoing the curved turns of the timeline. Story is rounded on all four corners; Contact only on top, because the dark footer follows it. No gradient fades between light and dark (the middle band turns muddy grey).
+- Screen rhythm: the hero (with the header) is exactly one screen on every device. From the `lg` breakpoint up, every other section is at least one screen tall with its content centered; Work is split into two screens (SIGAP; then the selected and more projects). Phones and tablets keep natural section heights. No scroll snapping.
+- Work, three tiers: one featured project (SIGAP: screenshot plus text, two columns); selected projects, at most one row of two, each with a short write-up; more projects, two one-line rows that expand in place (native `<details>`), then a "See all projects" link. Which project sits in which tier is set in `workLayout` in `src/content/shared.js`.
+- Projects page (`/projects/`): every project as an expandable row, grouped into Capstone, Community service (PKM) and Personal. Same header (links point back to the home sections), footer and language switch as the home page. From `md` up each row is a four-column grid (period, name, summary, toggle) so the columns line up.
 - Story, desktop (`lg` and up): serpentine timeline. Rows of four run left to right, turn down at the right end, run right to left, and the last row ends in a dashed tail pointing down. Dates sit in pills on a dashed line; major entries have loud pills and larger headings. Entries are in date order: milestones and personal projects together. Two rows fit one screen; a third row is fine once there is enough content, and then Story may run taller than one screen.
 - Story, phones and tablets: vertical timeline with the same entries.
 

@@ -10,6 +10,8 @@ Page text lives in `src/content/en.js` (English, default) and `src/content/id.js
 
 To update what you are working on now, change `hero.now` in both language files.
 
+Projects: their text is under `work.projects` in both language files. Which ones show on the home page (featured, selected, more) and how `/projects/` groups them is set in `workLayout` in `src/content/shared.js`.
+
 Design rules (palette, type, components) are in `DESIGN.md`.
 
 ## Local development
