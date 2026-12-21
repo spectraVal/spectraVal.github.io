@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section edges: sharp, rounded, glow, fade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing:border-box; }
+  body { margin:0; background:#e4e5e7; font-family:system-ui,sans-serif; color:#1d1d1d; }
+  a { cursor:pointer; }
+  .doc { max-width:1180px; margin:0 auto; padding:28px 20px 8px; }
+  .doc h1 { margin:0 0 6px; font-size:24px; } .doc p { margin:0 0 6px; max-width:76ch; line-height:1.5; }
+  .doc nav { display:flex; gap:16px; flex-wrap:wrap; margin-top:10px; }
+  .opt-title { max-width:1180px; margin:36px auto 10px; padding:0 20px; }
+  .opt-title h2 { margin:0 0 6px; font-size:20px; }
+  .opt-title p { margin:0; max-width:76ch; line-height:1.5; }
+  .frame { max-width:1180px; margin:0 auto 32px; border:1px solid #b5b7bb; overflow:hidden; }
+
+  /* ---------- page tokens (same as the site) ---------- */
+  .page {
+    --main:#f3f7f8; --second:#142430; --loud:#f2d530; --muted:#3e5566; --muted-dark:#b9c8d2;
+    font-family:'Archivo',sans-serif; background:var(--main); color:var(--second);
+  }
+  .in { padding:0 clamp(16px,4vw,48px); }
+  .lbl { margin:0 0 20px; font-weight:700; font-size:15px; color:var(--muted); }
+  .dark { background:var(--second); color:var(--main); }
+  .dark .lbl { color:var(--muted-dark); }
+  .display { font-stretch:112%; letter-spacing:-0.02em; }
+  p { line-height:1.55; }
+
+  .about { padding-top:40px; padding-bottom:72px; }
+  .about p.lead { margin:0; max-width:40rem; font-size:1.125rem; }
+  .story { padding-top:48px; padding-bottom:56px; }
+  .row { display:flex; gap:24px; flex-wrap:wrap; align-items:center; }
+  .row-line { position:relative; }
+  .row-line::before { content:''; position:absolute; left:0; right:0; top:50%; border-top:2px dashed var(--muted-dark); }
+  .pill { position:relative; display:inline-flex; align-items:center; height:40px; padding:0 16px; border:2px solid var(--muted-dark); border-radius:999px; background:var(--second); font-weight:700; }
+  .pill.major { background:var(--loud); border-color:var(--loud); color:var(--second); }
+  .items { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:24px; margin-top:18px; }
+  .items h3 { margin:0 0 6px; font-size:1.25rem; }
+  .items p { margin:0; color:var(--muted-dark); }
+  .work { padding-top:56px; padding-bottom:40px; }
+  .work h3 { margin:0 0 8px; font-size:2rem; font-weight:900; }
+  .work p { margin:0; max-width:40rem; }
+  .creds { padding-top:40px; padding-bottom:64px; }
+  .creds p { margin:0; max-width:40rem; }
+  .contact { padding-top:56px; padding-bottom:56px; }
+  .contact .big { margin:0; font-size:clamp(1.6rem,4vw,2.6rem); font-weight:800; }
+  .contact.aurora { background:
+      radial-gradient(60% 90% at 15% 0%, #28506a 0%, transparent 70%),
+      radial-gradient(55% 90% at 90% 100%, #1f3a4d 0%, transparent 70%),
+      var(--second); }
+
+  /* ---------- B: rounded corners on the dark blocks ---------- */
+  .b .dark { border-radius:40px; }
+  .b .contact { border-radius:40px 40px 0 0; }
+
+  /* ---------- C: aurora glow at the edges of the dark blocks ---------- */
+  .c .story { background:
+      radial-gradient(55% 120px at 20% 0%, #28506a 0%, transparent 100%),
+      radial-gradient(55% 120px at 80% 100%, #28506a 0%, transparent 100%),
+      var(--second); }
+
+  /* ---------- D: gradient fade between light and dark ---------- */
+  .d .about { background:linear-gradient(to bottom, var(--main) calc(100% - 120px), var(--second)); }
+  .d .story { background:linear-gradient(to bottom, var(--second) calc(100% - 120px), var(--main)); }
+  .d .creds { background:linear-gradient(to bottom, var(--main) calc(100% - 120px), var(--second)); }
+
+  @media (max-width:640px) { .b .dark { border-radius:28px; } .b .contact { border-radius:28px 28px 0 0; } }
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <h1>Section edges: four options</h1>
+  <p>Each frame shows the two places where the background switches between light and dark: About into Story into Work, and Credentials into Contact. Content is cut down to keep the frames short; colors, font and spacing match the site.</p>
+  <p>Recommendation: <b>B (rounded)</b>. It softens the edge without a muddy middle band, and it repeats the curved turns of the serpentine timeline.</p>
+  <nav><a href="#a">A. Sharp (current)</a><a href="#b">B. Rounded</a><a href="#c">C. Glow</a><a href="#d">D. Gradient fade</a></nav>
+</div>
+
+<template id="tpl">
+  <div class="about in"><p class="lbl">About</p><p class="lead">I study Informatics Engineering at Universitas Widyatama. Most of what I know comes from building for a real client: Desa Cibenda, a village in Pangandaran.</p></div>
+  <div class="story dark in">
+    <p class="lbl">How I got here</p>
+    <div class="row-line"><div class="row"><span class="pill">2023</span><span class="pill">Feb to Jun 2025</span><span class="pill major">Feb 2026 to Jan 2027</span></div></div>
+    <div class="items">
+      <div><h3>Started Informatics Engineering</h3><p>Universitas Widyatama, Bandung</p></div>
+      <div><h3>Family Tracker</h3><p>Mobile app for sharing location within a family</p></div>
+      <div><h3 class="display">Capstone with Desa Cibenda</h3><p>Project Manager and DevOps Engineer for the whole program</p></div>
+    </div>
+  </div>
+  <div class="work in"><p class="lbl">Work</p><h3 class="display">SIGAP</h3><p>A disaster preparedness platform for residents of Desa Cibenda.</p></div>
+  <div class="creds in"><p class="lbl">Certifications</p><p>CCNA: Switching, Routing, and Wireless Essentials. Cisco Networking Academy, 9 Feb to 13 Jun 2026</p></div>
+  <div class="contact dark aurora in"><p class="lbl">Contact</p><p class="big display">muhammadrivalmau@gmail.com</p></div>
+</template>
+
+<div class="opt-title" id="a"><h2>A. Sharp (current)</h2><p>Straight edge. Clear and graphic, matches the 2px borders and pills. Can feel stiff, which is what you noticed.</p></div>
+<div class="frame"><div class="page a" data-fill></div></div>
+
+<div class="opt-title" id="b"><h2>B. Rounded (recommended)</h2><p>Dark blocks get 40px corners (28px on phones). Same colors, no in-between band, text never sits on a transition. Contact keeps square bottom corners because the dark footer follows it.</p></div>
+<div class="frame"><div class="page b" data-fill></div></div>
+
+<div class="opt-title" id="c"><h2>C. Glow</h2><p>Edge stays straight, but the dark block is lit near its top and bottom with the same deep blue as the Contact aurora, so it does not read as a flat slab.</p></div>
+<div class="frame"><div class="page c" data-fill></div></div>
+
+<div class="opt-title" id="d"><h2>D. Gradient fade</h2><p>120px fade between light and dark. Note the grey middle band and the Story label sitting close to it: text in that band has low contrast against both dark and light text.</p></div>
+<div class="frame"><div class="page d" data-fill></div></div>
+
+<script>
+  const tpl = document.getElementById('tpl')
+  document.querySelectorAll('[data-fill]').forEach((el) => el.append(tpl.content.cloneNode(true)))
+</script>
+</body>
+</html>

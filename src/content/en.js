@@ -57,9 +57,8 @@ export default {
         link: { label: 'See SIGAP in Work', project: 'sigap' },
         major: true,
       },
-      { date: '2026', title: 'Lobby Dashboard', text: 'Kiosk screen for the village office, in development' },
-      // Start month taken from the repository (Oct 2026); confirm with the owner.
-      { date: 'Oct 2026, ongoing', title: 'VirageAwie community service (PKM)', text: 'Project Manager and QA/QC. The IT team works with an accounting team on a cash and inventory web app for partner company VirageAwie Indonesia.' },
+      { date: 'Sep 2026', title: 'Lobby Dashboard', text: 'Kiosk screen for the village office, in development' },
+      { date: 'Nov 2026, ongoing', title: 'VirageAwie community service (PKM)', text: 'Project Manager and QA/QC. The IT team works with an accounting team on a cash and inventory web app for partner company VirageAwie Indonesia.' },
     ],
   },
 

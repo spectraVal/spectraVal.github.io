@@ -8,6 +8,8 @@ Working drafts made before implementation. Nothing in this folder is imported by
 |---|---|
 | `structure.md`, `structure.html` | **Approved** page structure: 7 sections in reading order (wireframe) |
 | `palette.html` | **Chosen** palette: Ice and citrus, 60-30-10. Pesisir kept as a draft alternative |
+| `section-edges.html` | Options for the edges between light and dark sections: sharp, rounded, glow, fade. **Chosen:** rounded |
+| `navbar-options.html` | Options for the header line and shape once scrolled: content-width line, thin muted line, floating, shadow. **Chosen:** shadow |
 | `content-en.md`, `content-id.md` | Full copy per section, English (default) and Indonesian |
 | `screenshots/` | SIGAP live demo captures for the Work section (to be tidied later) |
 | `archive/` | Earlier rounds, superseded. Kept for reference only |

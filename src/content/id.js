@@ -57,9 +57,8 @@ export default {
         link: { label: 'Lihat SIGAP di bagian Karya', project: 'sigap' },
         major: true,
       },
-      { date: '2026', title: 'Lobby Dashboard', text: 'Layar kiosk untuk kantor desa, masih pengembangan' },
-      // Bulan mulai diambil dari repositori (Okt 2026); konfirmasi ke pemilik.
-      { date: 'Okt 2026, berjalan', title: 'PKM bersama VirageAwie', text: 'Project Manager dan QA/QC. Tim IT bekerja sama dengan tim Akuntansi membangun aplikasi web pencatatan kas dan persediaan untuk mitra VirageAwie Indonesia.' },
+      { date: 'Sep 2026', title: 'Lobby Dashboard', text: 'Layar kiosk untuk kantor desa, masih pengembangan' },
+      { date: 'Nov 2026, berjalan', title: 'PKM bersama VirageAwie', text: 'Project Manager dan QA/QC. Tim IT bekerja sama dengan tim Akuntansi membangun aplikasi web pencatatan kas dan persediaan untuk mitra VirageAwie Indonesia.' },
     ],
   },
 

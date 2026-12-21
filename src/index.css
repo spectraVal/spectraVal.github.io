@@ -33,10 +33,6 @@
     outline: 3px solid currentColor;
     outline-offset: 3px;
   }
-  /* Keep anchored sections clear of the top edge when jumping from the nav. */
-  section[id] {
-    scroll-margin-top: 1rem;
-  }
 }
 
 /* Aurora: static layered gradients, only behind the header and hero, and in the contact band (DESIGN.md).

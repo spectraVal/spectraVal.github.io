@@ -55,32 +55,41 @@ function LangSwitch({ lang, t, onSwitch, className = '' }) {
   )
 }
 
-function Header({ lang, t, onSwitch, headerRef }) {
+function Header({ lang, t, onSwitch, headerRef, hidden, atTop, onReveal, onJump }) {
   const items = ['about', 'story', 'work', 'skills', 'contact']
   return (
-    // Below md: a 2-row grid (name and language on top, nav underneath). From md up: one row.
+    // Sticky: slides up out of view while scrolling down, back in on scroll up or when it takes keyboard focus.
+    // Transparent over the aurora at the very top; once scrolled, solid with a soft shadow that lifts it above the content.
     <header
       ref={headerRef}
-      className={`${container} grid grid-cols-[1fr_auto] items-center gap-x-3 py-3 md:flex md:flex-wrap md:gap-x-5 md:gap-y-1 md:py-4`}
+      onFocus={onReveal}
+      className={`sticky top-0 z-50 transition-transform duration-300 motion-reduce:transition-none ${
+        hidden ? '-translate-y-full' : ''
+      } ${atTop ? '' : 'bg-main shadow-[0_2px_12px_rgb(20_36_48/0.14)]'}`}
     >
-      <a
-        href="#top"
-        className={`${display} col-start-1 row-start-1 min-h-11 content-center text-base font-extrabold md:text-lg`}
+      {/* Below md: a 2-row grid (name and language on top, nav underneath). From md up: one row. */}
+      <div
+        className={`${container} grid grid-cols-[1fr_auto] items-center gap-x-3 py-3 md:flex md:flex-wrap md:gap-x-5 md:gap-y-1 md:py-4`}
       >
-        {person.name}
-      </a>
-      <nav aria-label={t.nav.label} className="col-span-2 row-start-2 md:ml-auto">
-        <ul className="flex flex-wrap justify-between gap-x-2 text-[15px] sm:justify-start sm:gap-x-6 md:gap-x-5 md:text-base">
-          {items.map((key) => (
-            <li key={key}>
-              <a href={`#${key}`} className="inline-flex min-h-11 items-center hover:underline">
-                {t.nav[key]}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <LangSwitch lang={lang} t={t} onSwitch={onSwitch} className="col-start-2 row-start-1" />
+        <a
+          href="#top"
+          className={`${display} col-start-1 row-start-1 min-h-11 content-center text-base font-extrabold md:text-lg`}
+        >
+          {person.name}
+        </a>
+        <nav aria-label={t.nav.label} className="col-span-2 row-start-2 md:ml-auto">
+          <ul className="flex flex-wrap justify-between gap-x-2 text-[15px] sm:justify-start sm:gap-x-6 md:gap-x-5 md:text-base">
+            {items.map((key) => (
+              <li key={key}>
+                <a href={`#${key}`} onClick={onJump} className="inline-flex min-h-11 items-center hover:underline">
+                  {t.nav[key]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <LangSwitch lang={lang} t={t} onSwitch={onSwitch} className="col-start-2 row-start-1" />
+      </div>
     </header>
   )
 }
@@ -142,7 +151,12 @@ function About({ t }) {
 
 function Story({ t }) {
   return (
-    <section id="story" aria-labelledby="story-title" className={`bg-second text-main ${screen}`}>
+    // Dark blocks get rounded corners (DESIGN.md: section edges), echoing the timeline's curved turns.
+    <section
+      id="story"
+      aria-labelledby="story-title"
+      className={`rounded-[28px] bg-second text-main sm:rounded-[40px] ${screen}`}
+    >
       <div className={`${container} ${sectionPad} w-full`}>
         <h2 id="story-title" className={`${label} text-muted-dark`}>
           {t.story.title}
@@ -354,8 +368,9 @@ function Work({ t }) {
 
 function Skills({ t }) {
   return (
-    <section id="skills" aria-labelledby="skills-title" className={`border-t-2 border-second ${screen}`}>
-      <div className={`${container} ${sectionPad} w-full`}>
+    // The divider spans the content width, like the one inside Work, not the full screen.
+    <section id="skills" aria-labelledby="skills-title" className={container}>
+      <div className={`border-t-2 border-second ${sectionPad} ${screen}`}>
         <h2 id="skills-title" className={`${label} text-muted`}>
           {t.skills.title}
         </h2>
@@ -375,8 +390,10 @@ function Skills({ t }) {
 function Credentials({ t }) {
   const c = t.credentials
   return (
-    <section aria-labelledby="edu-title" className={`border-t-2 border-second ${screen}`}>
-      <div className={`${container} ${sectionPad} grid w-full gap-12 md:grid-cols-[1fr_2fr]`}>
+    <section aria-labelledby="edu-title" className={container}>
+      <div
+        className={`grid gap-12 border-t-2 border-second ${sectionPad} md:grid-cols-[1fr_2fr] lg:min-h-svh lg:content-center`}
+      >
         <div>
           <h2 id="edu-title" className={`${label} text-muted`}>
             {c.educationTitle}
@@ -408,7 +425,12 @@ function Credentials({ t }) {
 
 function Contact({ t }) {
   return (
-    <section id="contact" aria-labelledby="contact-title" className={`aurora-dark text-main ${screen}`}>
+    // Top corners only: the dark footer follows Contact.
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className={`aurora-dark rounded-t-[28px] text-main sm:rounded-t-[40px] ${screen}`}
+    >
       <div className={`${container} ${sectionPad} w-full`}>
         <h2 id="contact-title" className={`${label} text-muted-dark`}>
           {t.contact.title}
@@ -459,6 +481,50 @@ export default function App() {
     return () => ro.disconnect()
   }, [])
 
+  const [headerHidden, setHeaderHidden] = useState(false)
+  const [atTop, setAtTop] = useState(true)
+  // After a nav click the header stays out of the way until the jump is over (scrollend), so it never covers the
+  // section title. The time limit is a fallback for browsers without scrollend.
+  const holdUntil = useRef(0)
+
+  useEffect(() => {
+    let last = window.scrollY
+    let frame = 0
+    function update() {
+      frame = 0
+      const y = window.scrollY
+      setAtTop(y < 8)
+      if (Date.now() < holdUntil.current) {
+        last = y
+        return
+      }
+      if (Math.abs(y - last) < 6) return
+      setHeaderHidden(y > last && y > headerRef.current.offsetHeight)
+      last = y
+    }
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    function onScrollEnd() {
+      if (!holdUntil.current) return
+      holdUntil.current = 0
+      last = window.scrollY
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('scrollend', onScrollEnd)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('scrollend', onScrollEnd)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  function jumpFromNav() {
+    holdUntil.current = Date.now() + 3000
+    setHeaderHidden(true)
+  }
+
   useEffect(() => {
     document.documentElement.lang = lang
     document.title = t.meta.title
@@ -481,7 +547,16 @@ export default function App() {
 
   return (
     <div className="aurora-top">
-      <Header lang={lang} t={t} onSwitch={switchLang} headerRef={headerRef} />
+      <Header
+        lang={lang}
+        t={t}
+        onSwitch={switchLang}
+        headerRef={headerRef}
+        hidden={headerHidden}
+        atTop={atTop}
+        onReveal={() => setHeaderHidden(false)}
+        onJump={jumpFromNav}
+      />
       <main>
         <Hero t={t} />
         <About t={t} />

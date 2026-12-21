@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navbar options: line and shape once the page is scrolled</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing:border-box; }
+  body { margin:0; background:#e4e5e7; font-family:system-ui,sans-serif; color:#1d1d1d; }
+  a { cursor:pointer; }
+  .doc { max-width:1240px; margin:0 auto; padding:28px 20px 8px; }
+  .doc h1 { margin:0 0 6px; font-size:24px; } .doc p { margin:0 0 6px; max-width:80ch; line-height:1.5; }
+  .doc nav { display:flex; gap:16px; flex-wrap:wrap; margin-top:10px; }
+  .opt-title { max-width:1240px; margin:36px auto 10px; padding:0 20px; }
+  .opt-title h2 { margin:0 0 6px; font-size:20px; }
+  .opt-title p { margin:0; max-width:80ch; line-height:1.5; }
+  .pair { max-width:1240px; margin:0 auto 32px; padding:0 20px; display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start; }
+  .pair figure { margin:0; }
+  .pair figcaption { font-size:13px; margin:0 0 6px; color:#3e5566; }
+  .desk { flex:1 1 640px; min-width:0; }
+  .phone { flex:0 0 390px; }
+  .frame { height:360px; overflow:auto; border:1px solid #b5b7bb; }
+
+  /* ---------- page tokens (same as the site) ---------- */
+  .page {
+    --main:#f3f7f8; --second:#142430; --loud:#f2d530; --muted:#3e5566; --muted-dark:#b9c8d2;
+    font-family:'Archivo',sans-serif; background:var(--main); color:var(--second); min-height:100%;
+  }
+  .in { padding:0 clamp(20px,4vw,48px); }
+  .display { font-stretch:112%; letter-spacing:-0.02em; }
+  p { line-height:1.55; }
+
+  /* header, scrolled state (light background) */
+  .hdr { position:sticky; top:0; z-index:2; background:var(--main); }
+  .bar { display:flex; align-items:center; gap:20px; padding-top:14px; padding-bottom:14px; }
+  .name { font-weight:800; font-size:18px; font-stretch:112%; letter-spacing:-0.02em; margin-right:auto; text-decoration:none; color:inherit; }
+  .hdr nav { display:flex; gap:20px; }
+  .hdr nav a, .lang a { color:inherit; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+  .lang { display:flex; gap:12px; font-weight:700; }
+  .lang a.off { color:var(--muted); }
+  .lang a.on { text-decoration:underline; text-decoration-color:var(--loud); text-decoration-thickness:3px; text-underline-offset:4px; }
+
+  /* phone header: two rows */
+  .phone .bar { display:grid; grid-template-columns:1fr auto; gap:0 12px; padding-top:10px; padding-bottom:10px; }
+  .phone .name { font-size:16px; }
+  .phone .hdr nav { grid-column:1 / -1; justify-content:space-between; gap:8px; font-size:15px; }
+  .phone .lang { grid-column:2; grid-row:1; }
+
+  /* page content under the header */
+  .about { padding-top:36px; padding-bottom:60px; }
+  .lbl { margin:0 0 16px; font-weight:700; font-size:15px; color:var(--muted); }
+  .about p.lead { margin:0; max-width:40rem; font-size:1.125rem; }
+  .story { background:var(--second); color:var(--main); border-radius:40px; padding-top:44px; padding-bottom:120px; }
+  .phone .story { border-radius:28px; }
+  .story .lbl { color:var(--muted-dark); }
+  .story h3 { margin:0 0 6px; font-size:1.5rem; font-weight:900; }
+  .story p { margin:0; color:var(--muted-dark); max-width:36rem; }
+  .after { padding-top:40px; padding-bottom:200px; }
+
+  /* ---------- 1: 2px line, content width ---------- */
+  .o1 .bar { border-bottom:2px solid var(--second); }
+
+  /* ---------- 2: 1px muted line, full width ---------- */
+  .o2 .hdr { border-bottom:1px solid var(--muted-dark); }
+
+  /* ---------- 3: floating rounded header ---------- */
+  .o3 .hdr { top:12px; margin:12px clamp(12px,2vw,24px) 0; border:2px solid var(--second); border-radius:999px; }
+  .o3 .bar { padding-left:24px; padding-right:24px; }
+  .o3.phone-page .hdr { border-radius:24px; }
+  .o3.phone-page .bar { padding-left:16px; padding-right:16px; }
+
+  /* ---------- 4: shadow only ---------- */
+  .o4 .hdr { box-shadow:0 2px 12px rgba(20,36,48,.14); }
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <h1>Navbar options: line and shape once the page is scrolled</h1>
+  <p>Each frame is a small scrollable window with the header in its scrolled state (light background). Scroll inside a frame to see the header over light content and over the dark Story block. Desktop on the left, phone width (390px) on the right. Hide on scroll down and show on scroll up stay the same in every option.</p>
+  <p>Recommendation: <b>1 (line follows the content width)</b>, the same width as the section dividers. Option 3 has the most character if you want the header to be a feature of its own.</p>
+  <nav><a href="#o1">1. Line, content width</a><a href="#o2">2. Thin muted line</a><a href="#o3">3. Floating</a><a href="#o4">4. Shadow only</a></nav>
+</div>
+
+<template id="tpl">
+  <header class="hdr">
+    <div class="bar in">
+      <a class="name" href="#top">Muhamad Rival Maulana</a>
+      <nav aria-label="Main"><a href="#about">About</a><a href="#story">Story</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+      <div class="lang"><a class="on" href="#en">EN</a><a class="off" href="#id">ID</a></div>
+    </div>
+  </header>
+  <div class="about in"><p class="lbl">About</p><p class="lead">I study Informatics Engineering at Universitas Widyatama. Most of what I know comes from building for a real client: Desa Cibenda, a village in Pangandaran, where my capstone team is digitizing village services.</p></div>
+  <div class="story in"><p class="lbl">How I got here</p><h3 class="display">Capstone with Desa Cibenda</h3><p>Project Manager and DevOps Engineer for the whole program: SIGAP, SID and Cibenda Mart.</p></div>
+  <div class="after in"><p class="lbl">Work</p><p>SIGAP, a disaster preparedness platform for residents of Desa Cibenda.</p></div>
+</template>
+
+<div class="opt-title" id="o1"><h2>1. Line follows the content width (recommended)</h2><p>Same 2px dark line as now, but only as wide as the content, matching the dividers between Work, Skills and Education. The background still covers the full width.</p></div>
+<div class="pair" data-opt="o1"></div>
+
+<div class="opt-title" id="o2"><h2>2. Thin muted line, full width</h2><p>1px grey-blue line across the screen. Quieter; the header reads less like a heavy bar.</p></div>
+<div class="pair" data-opt="o2"></div>
+
+<div class="opt-title" id="o3"><h2>3. Floating rounded header</h2><p>A rounded box with a 2px dark border, set slightly away from the screen edges. Echoes the date pills and the rounded dark sections. On phones the two-row header becomes a rounded rectangle.</p></div>
+<div class="pair" data-opt="o3"></div>
+
+<div class="opt-title" id="o4"><h2>4. No line, soft shadow</h2><p>The header floats on a soft shadow. Softest look, but it would be the only shadow on the whole site.</p></div>
+<div class="pair" data-opt="o4"></div>
+
+<script>
+  const tpl = document.getElementById('tpl')
+  document.querySelectorAll('[data-opt]').forEach((pair) => {
+    const opt = pair.dataset.opt
+    for (const [kind, caption] of [['desk', 'Desktop'], ['phone', 'Phone, 390px']]) {
+      const fig = document.createElement('figure')
+      fig.className = kind
+      fig.innerHTML = `<figcaption>${caption}</figcaption><div class="frame"><div class="page ${opt} ${kind}-page"></div></div>`
+      fig.querySelector('.page').append(tpl.content.cloneNode(true))
+      pair.append(fig)
+      // Start slightly scrolled so the header already sits over content.
+      requestAnimationFrame(() => { fig.querySelector('.frame').scrollTop = 90 })
+    }
+  })
+</script>
+</body>
+</html>
